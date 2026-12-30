@@ -1308,12 +1308,12 @@
       "voice": [
         {
           "direction": 0,
-          "ready_ms": 7106,
+          "ready_ms": 5991,
           "passed": true
         },
         {
           "direction": 1,
-          "ready_ms": 11545,
+          "ready_ms": 5796,
           "passed": true
         }
       ]

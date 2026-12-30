@@ -14,6 +14,9 @@ def build(root=d,rows=ROWS):
         for s in spec['shots']:
             label=' · '.join(s.get('keys',[]))
             if 'rx' in s:label='Receive '+s['rx']+' · '+('Left' if s['rx']=='A' else 'Right')
+            if 'stage' in s:
+                channel=('Left' if s['receiver']=='A' else 'Right') if s['kind']=='audio' else 'Center'
+                label=f"{s['tx']} to {s['receiver']} · {channel}"
             shots.append([start+s['first'],s['title'],label or s.get('tag') or 'Station view',s['kind']])
         chapters.append(dict(start=start,name=ch['name'],length=ch['frames'],shots=shots))
     src=Path(__file__).resolve().parents[1]/'pilot/review.py'
@@ -36,20 +39,20 @@ nav{gap:9px}nav button{padding:9px 12px;font-size:14px}
 <main><header><span class="brand">mARScom</span><span class="eyebrow">T6 / SOFTWARE TEST</span></header>
 <div class="title"><h1 id="title">Software sequence</h1><span class="eyebrow">FILM_LENGTH &nbsp; / &nbsp; COUNT CHAPTERS</span></div>
 <div class="layout"><section>
-<video id="player" controls playsinline preload="metadata" aria-label="T6 software test with stereo modem audio" src="T6-software.mp4"></video>
+<video id="player" controls playsinline preload="metadata" aria-label="T6 software test with stereo modem audio and voice playback" src="T6-software.mp4"></video>
 <p id="missing" hidden>Keep T6-software.mp4 beside this page or select your copy here. <input id="file" type="file" accept="video/mp4"></p>
 <nav aria-label="Playback shortcuts">
 <button id="start">Play from start</button><button id="back">Previous shot</button>
-<button id="forward">Next shot</button><button id="sound">Next modem burst</button>
-</nav><p>Choose a chapter to play it. Shots and link audio show the cues in the current chapter. The shorter prompts stay on screen for reading. Modem audio plays at the original speed.</p>
+<button id="forward">Next shot</button><button id="sound">Next audio cue</button>
+</nav><p>Choose a chapter to play it. Shots and Audio show the cues in the current chapter. In Chapter 13, listen for the original voice, the modem signal and the decoded voice in each direction.</p>
 </section><aside>
-<div id="tabs" role="group" aria-label="Cue list"><button>Chapters</button><button>Shots</button><button>Link audio</button></div>
+<div id="tabs" role="group" aria-label="Cue list"><button>Chapters</button><button>Shots</button><button>Audio</button></div>
 <div id="list" aria-label="Playback cues"></div></aside></div>
 <footer><span>Station A · left &nbsp; / &nbsp; Station B · right</span><span>Simulated link · 48 kHz stereo</span></footer></main>
 <script>
 const chapters=CHAPTER_DATA
 const byId=id=>document.getElementById(id), v=byId('player'),list=byId('list'),tabs=Array.from(byId('tabs').children)
-const all=chapters.flatMap(c=>c.shots),audio=all.filter(s=>s[3]==='audio')
+const all=chapters.flatMap(c=>c.shots),isAudio=s=>['audio','speech'].includes(s[3]),audio=all.filter(isAudio)
 const pad=n=>String(n).padStart(2,'0'),time=n=>pad(Math.floor(n/1800))+':'+pad(Math.floor(n/30)%60)
 let mode=0,chapter=-1,current=-1,entries=[]
 function jump(frame){
@@ -61,7 +64,7 @@ function jump(frame){
 function fill(){
  const shots=chapters[chapter].shots
  entries=mode===0?chapters.map((c,i)=>[c.start,c.name,time(c.length)+' · '+c.shots.length+' shots',i+1]):
- shots.map((s,i)=>[s[0],s[1],s[2],i+1]).filter(s=>mode===1||shots[s[3]-1][3]==='audio')
+ shots.map((s,i)=>[s[0],s[1],s[2],i+1]).filter(s=>mode===1||isAudio(shots[s[3]-1]))
  current=-1
  list.replaceChildren()
  if(!entries.length)list.textContent='No transmissions in this chapter.'

@@ -2,7 +2,7 @@
   "file": "T6-software.mp4",
   "frames": 69960,
   "seconds": 2332.0,
-  "sha256": "d5ea444264249fb88050da2f2f5f7c0561723cd57fc686857b37c67ee4fbb52f",
+  "sha256": "3983b7801fdc78ed18f85d6f7a76b64c0bf0ec136aa95ca119631b400ba7a977",
   "fps": 30,
   "size": [
     1920,
@@ -165,7 +165,8 @@
       "file": "13-voice.mp4",
       "shots": 31,
       "link_intervals": 2,
-      "sha256": "d0fec11ddb34ef95ceb397450f479ae77ab9f6c748615bf0590b9345d8d7daa1"
+      "sha256": "6f270b063cd91ebcb7500e62e483f91e12eda123babe3b57ac21926d5143a227",
+      "speech_intervals": 4
     },
     {
       "chapter": 14,
@@ -282,6 +283,8 @@
     "decoded_frames": 69960,
     "max_timestamp_error_ms": 0.000333,
     "checked_audio_intervals": 180,
-    "minimum_correlation_to_link": 0.979858
+    "minimum_correlation_to_link": 0.979867,
+    "checked_speech_intervals": 4,
+    "minimum_correlation_to_speech": 0.999874
   }
 }

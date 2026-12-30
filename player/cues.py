@@ -22,6 +22,7 @@ def main():
         assert row["length"] == check["frames"]
         assert len(row["shots"]) == check["shots"]
         assert sum(s[3] == "audio" for s in row["shots"]) == check["link_intervals"]
+        assert sum(s[3] == "speech" for s in row["shots"]) == check.get("speech_intervals", 0)
         assert (MEDIA / "chapters" / check["file"]).is_file()
         cursor += row["length"]
         chapters.append({**row, "file": check["file"], "description": notes[f"{i+1:02}"]})

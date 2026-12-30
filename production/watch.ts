@@ -20,6 +20,7 @@ export function observeBrowser(browser){
     function send(o){appendFileSync(root+'/events',JSON.stringify({...o,id,source:'pw'})+'\n')}
     page.on('console',m=>{if(m.text().startsWith('T1KEY:'))send(JSON.parse(m.text().slice(6)))})
     try{
+     await page.waitForURL(/^http:\/\/127\.0\.0\.1:/, {waitUntil:'commit',timeout:8000});
      const c=await ctx.newCDPSession(page);
      c.on('Page.screencastFrame',({sessionId,data,metadata})=>{
        c.send('Page.screencastFrameAck',{sessionId}).catch(()=>{});
@@ -28,7 +29,10 @@ export function observeBrowser(browser){
        writeFileSync(root+'/'+f,Buffer.from(data,'base64'))
        send({ms:Math.round(1000*metadata.timestamp),url:page.url(),f})
      });
-     await c.send('Page.startScreencast',{format:'jpeg',quality:96,everyNthFrame:1})
+     for(let tries=0;tries<4;tries++){
+       try{await c.send('Page.startScreencast',{format:'jpeg',quality:96,everyNthFrame:1});break;}
+       catch(error){if(tries===3)throw error;await new Promise(resolve=>setTimeout(resolve,40));}
+     }
     }catch(e){send({error:String(e),ms:Date.now()})}
   });
   return ctx

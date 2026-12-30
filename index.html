@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1211">
   <title>T6 software test · mARScom recordings</title>
-  <meta name="description" content="Watch two simulated mARScom stations run the T6 software test. Explore 22 chapters, individual screens and stereo modem transmissions.">
+  <meta name="description" content="Watch two simulated mARScom stations run the T6 software test. Explore 22 chapters, individual screens and stereo modem transmissions with voice playback in Chapter 13.">
   <link rel="icon" href="player/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="player/site.css?v=2">
-  <script defer src="player/cues.js"></script>
-  <script defer src="player/player.js?v=3"></script>
+  <script defer src="player/cues.js?v=4"></script>
+  <script defer src="player/player.js?v=4"></script>
 </head>
 <body>
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,9 +41,9 @@
           <svg><use href="#download"/></svg><span>Download</span><svg class="small"><use href="#chevron"/></svg>
         </button>
         <div class="menu" id="files" hidden>
-          <a href="output/phase-D/T6-software.mp4" download>Full recording <small>MP4</small></a>
+          <a id="full-film" href="output/phase-D/T6-software.mp4?v=3983b7801fdc" download>Full recording <small>MP4</small></a>
           <a id="clip" download><span>Chapter 01</span><small>MP4</small></a>
-          <a href="output/phase-D/T6-storyboard.pdf" download>Storyboard <small>PDF</small></a>
+          <a href="output/phase-D/T6-storyboard.pdf?v=4" download>Storyboard <small>PDF</small></a>
         </div>
       </div>
     </div>
@@ -53,7 +53,7 @@
       <div class="primary">
         <section id="player" aria-label="T6 software test player" tabindex="0">
           <div class="screen">
-            <video id="film" playsinline preload="none" aria-label="T6 software test with stereo modem audio"></video>
+            <video id="film" playsinline preload="none" aria-label="T6 software test with stereo modem audio and voice playback"></video>
             <div id="poster">
               <div class="eyebrow"><svg><use href="#wave"/></svg> Simulated link</div>
               <h1>T6 software test</h1>
@@ -68,7 +68,7 @@
               <button id="retry" class="outlined">Retry</button>
               <a id="fallback" download>Download MP4</a>
             </div>
-            <noscript><a href="output/phase-D/T6-software.mp4">Watch the full recording</a></noscript>
+            <noscript><a href="output/phase-D/T6-software.mp4?v=3983b7801fdc">Watch the full recording</a></noscript>
           </div>
           <div class="controls">
             <div class="scrub">
@@ -100,7 +100,7 @@
             <h2 id="current-title">Pre-key checks</h2>
           </div>
           <p id="description"></p>
-          <button id="transmit" class="outlined"><svg><use href="#wave"/></svg>Next transmission</button>
+          <button id="transmit" class="outlined"><svg><use href="#wave"/></svg>Next audio cue</button>
         </div>
       </div>
       <aside aria-label="Recording navigation">
@@ -121,7 +121,7 @@
     </div>
     <footer>
       <div><svg><use href="#phones"/></svg> <span>48 kHz stereo</span><i></i> Station A left <i></i> Station B right</div>
-      <a href="output/phase-D/T6-storyboard.pdf" target="_blank" rel="noopener"><svg><use href="#book"/></svg> View storyboard</a>
+      <a href="output/phase-D/T6-storyboard.pdf?v=4" target="_blank" rel="noopener"><svg><use href="#book"/></svg> View storyboard</a>
     </footer>
   </main>
   <dialog id="sharing" aria-labelledby="share-title">

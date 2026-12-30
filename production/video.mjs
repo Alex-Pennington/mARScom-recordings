@@ -160,13 +160,50 @@ async function single(c,t){
   const bot=paragraph(c.desc,x,762,348,25,35,light,500)
   if(bot>966)throw Error('Note overflow '+c.num+' '+c.desc)
 }
+// Source and receiver audio stay at their own full lengths, with waveform time measured in samples.
+function speechScope(c,frame){
+  const x=794,y=859,w=1076,height=164
+  const co=accent[c.stage===1?c.tx:c.receiver]
+  const offset=c.first*1600+c.offset
+  const rel=clip(((frame-c.first+.5)*1600-c.offset)/c.samples)
+  txt('“Software test. Station check.”',x,730,29,light,600,sans)
+  txt('8 kHz   /   '+(c.samples/48000).toFixed(2)+' s',1872,731,21,mute,500,mono,'right')
+  for(let r=0;r<=4;r++)rect(x,y-height/2+height*r/4,w,1,r===2?'#61767b':line)
+  for(let j=0;j<=10;j++)rect(x+w*j/10,y-height/2,1,height,line)
+  for(let j=0;j<w;j+=3){
+    const a=offset+Math.floor(c.samples*j/w),b=offset+Math.floor(c.samples*(j+3)/w)
+    let hi=0,lo=0
+    for(let tick=a;tick<Math.min(offset+c.samples,b);tick++){
+      const f=sample(tick,'A');hi=Math.max(hi,f);lo=Math.min(lo,f)
+    }
+    rect(x+j,y-hi*83,2,Math.max(1,(hi-lo)*83),j/w<=rel?co:'#688389',1)
+  }
+  if(rel>0 && rel<1){
+    rect(x+rel*w-1,y-height/2-4,3,height+8,light)
+    rect(x+rel*w-4,y-height/2-6,9,6,light,2)
+  }
+}
+function audioPanel(c,i){
+  const {tx,receiver,stage}=c
+  const co=accent[stage===1?tx:receiver]
+  let label=['','SOURCE WAV','1200S   /   SIMULATED AIR','CODEC2 700C'][stage]
+  txt('STAGE '+z(stage)+' / 03    ·    '+label,48,735,22,co,700,mono)
+  txt('Station '+tx+'  →  Station '+receiver,48,809,46,light,700)
+  rect(48,868,9,45,co)
+  const direction=receiver==='A'?'LEFT':'RIGHT'
+  const channel=['','SOURCE  '+call[tx],direction+' AUDIO   /   RX  '+call[receiver],'PLAYBACK  '+call[receiver]][stage]
+  txt(channel,78,891,25,co,700,mono)
+  if(stage===2) scope(receiver,i)
+  else speechScope(c,i)
+}
 async function dual(c,j,i){
   const rx=c.rx
   const fsnap=rx?c.film.findLast(r=>r[0]<=j)[1]:c.files
   for(const k of ['A','B']){
     const x=k==='A'?48:976
     if(fsnap[k]){
-      name(k,x,138,false,rx?(k===rx?'RECEIVE':'TRANSMIT'):'')
+      const role=c.stage===1?(k===c.tx?'SOURCE':''):rx?(k===rx?'RECEIVE':'TRANSMIT'):c.stage===3?(k===c.receiver?'PLAYBACK':''):''
+      name(k,x,138,false,role)
       await shot(fsnap[k],x,171,896)
     }else{
       txt('SOFTWARE STAND',x,140,21,mute,700,mono)
@@ -175,12 +212,13 @@ async function dual(c,j,i){
       paragraph(edit.index===16?'Station A loops its own modem audio back into its receiver and checks the result in the receive log.':'This step was recorded from one active station page.',x+50,395,733,32,48,mute)
     }
   }
+  if(c.stage){ audioPanel(c,i); return }
   if(!rx){
     const live=Object.keys(edit.channels).some(k=>edit.channels[k].bursts.length>0)
     txt(c.closing?'STATION READBACK':'SOFTWARE TEST   /   '+z(edit.index),48,751,22,accent.A,700,mono)
     paragraph(c.desc,48,817,1050,33,47,light,600)
     rect(1135,736,2,195,line)
-    txt(live?'STEREO AUDIO   /   RTP':'LOCAL STATIONS',1185,755,22,mute,700,mono)
+    txt(live?(edit.index===13?'MODEM AUDIO   /   RTP':'STEREO AUDIO   /   RTP'):'LOCAL STATIONS',1185,755,22,mute,700,mono)
     if(live){
       for(const [j,k] of ['A','B'].entries()){
         let y=825+72*j
@@ -201,16 +239,23 @@ async function dual(c,j,i){
   }
 }
 for(const c of edit.shots){
-  const proof=Math.max(0,Math.floor(c.frames/5*.55))
-  for(let j=0;j<c.frames/5;j++){
-    if(mode==='proof' && j!==proof)continue
-    const i=c.first+j*5
+  // Voice and modem waveforms in Chapter 13 move at 30 fps. Kiosk screens hold for five frames.
+  const step=c.stage?1:5
+  const proof=edit.index===13?Math.floor(c.frames*.55):5*Math.floor(c.frames/5*.55)
+  for(let j=mode==='proof'?proof:0;j<c.frames;j+=step){
+    if(mode==='proof' && j!==proof)break
+    const i=c.first+j
     mast(c)
     if(c.kind==='card')card(c)
-    else if(c.kind==='screen')await single(c,j/6)
-    else await dual(c,j,i)
+    else if(c.kind==='screen')await single(c,j/30)
+    else await dual(c,Math.floor(j/5),i)
     footer(c,i)
     if(mode==='proof')fs.writeFileSync(join(out,'proof',z(c.num)+'.jpg'),cv.toBuffer('image/jpeg',93))
-    else if(!process.stdout.write(cv.data()))await once(process.stdout,'drain')
+    else {
+      const buf=cv.data()
+      for(let repeat=0;repeat<(edit.index===13?step:1);repeat++){
+        if(!process.stdout.write(buf))await once(process.stdout,'drain')
+      }
+    }
   }
 }

@@ -29,6 +29,8 @@ def mux():
             timeline+=['[CHAPTER]','TIMEBASE=1/30','START='+str(start),'END='+str(pos),f'title={i:02}  {name}']
             stats.append(dict(chapter=i,name=name,start_frame=start,frames=n,start=round(start/30,3),duration=round(n/30,3),
                               file=film.name,shots=info['shots'],link_intervals=len(info['link_audio']),sha256=info['sha256']))
+            if 'speech_audio' in info:
+                stats[-1]['speech_intervals']=len(info['speech_audio'])
     (work/'parts.txt').write_text('\n'.join(parts)+'\n')
     (work/'chapters.txt').write_text('\n'.join(timeline)+'\n')
     path=d/'T6-software.mp4'

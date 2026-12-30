@@ -2,7 +2,7 @@
 
 [**Watch the T6 recording online**](https://alex-pennington.github.io/mARScom-recordings/) · [Embed on marscom.app](EMBED.md) · [Try the iframe](https://alex-pennington.github.io/mARScom-recordings/embed.html)
 
-Select a chapter or search the screen and audio cues. **Next transmission** skips quiet checks. **Share** provides a link or iframe that can start at a specific chapter.
+Select a chapter or search the screen and audio cues. **Next audio cue** skips quiet checks. **Share** provides a link or iframe that can start at a specific chapter.
 
 ## T6 · Software-only sequence
 
@@ -10,11 +10,13 @@ Select a chapter or search the screen and audio cues. **Next transmission** skip
 
 [![Robust link setup with the two station kiosks and station A’s receive waveform](output/phase-D/T6-cover.jpg)](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/T6-software.mp4)
 
-The film follows the 22 entries in the candidate 9 choice 6 menu. The software stations use simulated radios. Labeled offline checks cover steps that require equipment or data unavailable on the stand. The recording keeps the kiosk screens and key overlays visible for reading. The 48 kHz stereo track carries station A’s receive audio on the left and station B’s on the right.
+The film follows the 22 entries in the candidate 9 choice 6 menu. The software stations use simulated radios. Labeled offline checks cover steps that require equipment or data unavailable on the stand. The recording keeps the kiosk screens and key overlays visible for reading. The 48 kHz stereo track carries station A’s received modem signal on the left and station B’s on the right.
+
+[**Chapter 13 · Digital voice**](https://alex-pennington.github.io/mARScom-recordings/?chapter=13) plays the original voice, the modem signal and the decoded Codec2 voice from A to B, then B to A. Both voice clips play in the center. Open **Audio** to jump to any of the six cues.
 
 **Test results** include acknowledgment timeouts in chapter 8, a robust-link timeout followed by a successful retry in chapter 11, a missed group reply in chapter 18 and a manual release failure in chapter 21. [Review the exceptions](output/phase-D/#test-exceptions-and-retries) · [Inspect the individual checks](output/phase-D/test-results.json) · [Read the capture method](production/)
 
-For offline navigation, save `T6-review.html` and `T6-software.mp4` in the same folder. Open the HTML file to jump to a chapter, shot or modem burst.
+For offline navigation, save `T6-review.html` and `T6-software.mp4` in the same folder. Open the HTML file to jump to a chapter, shot or audio cue.
 
 ## T1 · Message and receipt
 

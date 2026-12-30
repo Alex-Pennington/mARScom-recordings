@@ -24,7 +24,17 @@ def verify(i):
     peaks=[int(v) for v in np.max(np.abs(x),axis=0)]
     assert max(peaks)<31000
     cuts=[]
+    speech=[]
     for s in spec['shots']:
+        if s['kind']=='speech':
+            start=s['first']*1600+s['offset']
+            segment=slice(start,start+s['samples'])
+            corr=min(np.corrcoef(pcm[segment,ch],x[segment,ch])[0,1] for ch in (0,1))
+            assert corr>.97,(slug,s['num'],corr)
+            speech.append(dict(start_frame=s['first'],frames=s['frames'],offset=s['offset'],
+                               samples=s['samples'],stage=s['title'],sender=s['tx'],receiver=s['receiver'],
+                               source_correlation=round(float(corr),5)))
+            continue
         if s['kind']!='audio':continue
         k=s['rx'];ch='AB'.index(k)
         sl=slice(s['first']*1600,(s['first']+s['frames'])*1600)
@@ -33,6 +43,10 @@ def verify(i):
         cuts.append(dict(start_frame=s['first'],frames=s['frames'],receiver=k,source_correlation=round(float(corr),5)))
     if not cuts:assert max(peaks)==0
     info=dict(chapter=i,title=ROWS[i-1][1],file=f.name,sha256=sha(f),frames=n,seconds=round(n/30,3),shots=len(spec['shots']),fps=30,size=[1920,1080],audio_hz=48000,decoded_peak=peaks,channels=['A receive','B receive'],link_audio=cuts)
+    if i==13:
+        assert len(speech)==4 and len(cuts)==2
+        info['speech_audio']=speech
+        info['channels']=['A receive and centered speech','B receive and centered speech']
     proof.parent.mkdir(exist_ok=True)
     proof.write_text(json.dumps(info,indent=2)+'\n')
     print('Verified',slug,len(cuts),'link intervals',flush=True)

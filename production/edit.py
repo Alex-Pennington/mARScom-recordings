@@ -260,7 +260,7 @@ def make(i,part=None):
             if i==13 and seq[-1]=='Tab' and len(seq)>1:
                 heading='Move to the voice control';note='Tab moves the focus to the control for sending a voice clip.'
             if i==13 and 'view-voice-play' in seq[-1]:
-                heading='Check voice playback';note='The receiver opens the decoded clip for playback. The soundtrack carries only the software link.'
+                heading='Check voice playback';note='The receiver opens the decoded clip for playback.'
             if i==22:
                 heading='Read back ALE answers' if scr=='SETTINGS' else 'Restore the kiosk'
                 note='Settings shows that the station’s ALE answers are off.' if scr=='SETTINGS' else 'The kiosk returns to the start screen after the readback.'
@@ -387,6 +387,10 @@ def make(i,part=None):
         intervals=[s for s in shots if s['kind']=='audio']
         assert len(received)==len(intervals)
         for s,mode in zip(intervals,received):s['title']=mode+'  /  Local receive loop'
+    if i==13:
+        from voice_edit import add_voice
+        add_voice(shots,mixed,take,calls,events)
+        desc=shots[0]['desc']
     writewav(target/'link.wav',mixed)
     payload=dict(index=i,slug=slug,title=title,desc=desc,take=t,calls=calls,frames=pos,fps=30,shots=shots,channels=meta,result=status)
     (target/'edit.json').write_text(json.dumps(payload,indent=2))

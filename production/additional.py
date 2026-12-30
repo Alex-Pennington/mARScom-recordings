@@ -8,8 +8,29 @@ def voice(c):
     import voice_stand_test as v
     source=c.O/'clip.wav'
     sp.run(['ffmpeg','-loglevel','error','-f','lavfi','-i','flite=text=Software test. Station check.:voice=slt','-ar','8000',str(source)],check=True)
+    # Save the same PCM received by the stock kiosk playback check, without any extra API calls.
+    import wave,hashlib
+    check_audio=v.check_audio
+    original_pcm=v.voice_leg.far_speech
+    def observe(receiver,clip,expected,expected_mode,profile=None):
+        station=receiver.k.upper()
+        def preserve(ask,clip_id,*args,**kw):
+            pcm=original_pcm(ask,clip_id,*args,**kw)
+            if pcm:
+                with wave.open(str(c.O/f'playback-{station}.wav'),'wb') as out:
+                    out.setparams((1,2,8000,0,'NONE','not compressed'))
+                    out.writeframes(pcm)
+                print('Saved receiver',station,clip_id,len(pcm)//2,'samples',hashlib.sha256(pcm).hexdigest())
+            return pcm
+        v.voice_leg.far_speech=preserve
+        try:
+            return check_audio(receiver,clip,expected,expected_mode,profile)
+        finally:
+            v.voice_leg.far_speech=original_pcm
+    v.check_audio=observe
     old=v.run_kiosks
     def save(args,stand,clip,profile):
+        (c.O/'sent.c2').write_bytes(clip)
         try: return old(args,stand,clip,profile)
         finally:
             for f in ['roundtrip/voice-t1.json','voice-kiosk.json']:
@@ -17,7 +38,11 @@ def voice(c):
                 if p.exists():shutil.copy2(p,c.O/p.name)
     v.run_kiosks=save
     sys.argv=['voice_stand_test.py','--core',c.core,'--modem-bin',c.modem,'--web-root',str(c.W/'dist'),'--source',str(source),'--kiosk',str(c.web),'--decoder',shutil.which('c2dec')]
-    v.main()
+    try:
+        v.main()
+    finally:
+        v.check_audio=check_audio
+        v.run_kiosks=old
     c.check('Bidirectional Codec2 700C through the kiosks',json.loads((c.O/'voice-t1.json').read_text())['ok'])
 
 def service(c,st):

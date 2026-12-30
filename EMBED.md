@@ -56,7 +56,7 @@ The viewer presses Play. The film starts at the selected chapter and continues i
 
 ## Playback
 
-**Chapters**, **Shots**, and **Audio** list the original edit points and start times. Search filters the selected list. **Next transmission** skips to the next recorded modem burst. The opening checks are quiet. Station A receives on the left channel and station B on the right. The [recording notes](output/phase-D/README.md) describe the simulated setup and test exceptions.
+**Chapters**, **Shots**, and **Audio** list the original edit points and start times. Search filters the selected list. **Next audio cue** skips to the next modem burst or voice clip. [Chapter 13](https://alex-pennington.github.io/mARScom-recordings/?chapter=13) includes original and decoded voice on both channels, with the modem signal between them in each direction. The opening checks are quiet. Station A receives on the left channel and station B on the right. The [recording notes](output/phase-D/README.md) describe the simulated setup and test exceptions.
 
 With the player focused, use Space or K for play and pause, M for mute, F for fullscreen, and the left and right arrow keys to move five seconds. Focused buttons and form fields keep their standard keyboard behavior.
 
@@ -68,4 +68,4 @@ The source lives on `main`. GitHub Pages serves the root of `gh-pages`. The publ
 2. Commit and push your changes to `main`. From the repository root on that revision, run `./player/publish.sh` with GitHub write access.
 3. Check the [Pages deployment](https://github.com/Alex-Pennington/mARScom-recordings/actions) and try a later chapter in the iframe. The embed URL stays the same.
 
-The site is static. The published files can also be served from a subdirectory on an HTTPS host with MP4 byte-range support. The full recording is about 91 MiB, so monitor GitHub Pages bandwidth if traffic grows.
+The site is static. The published files can also be served from a subdirectory on an HTTPS host with MP4 byte-range support. The full recording is about 92 MiB, so monitor GitHub Pages bandwidth if traffic grows.

@@ -12,7 +12,7 @@ ROWS=[
  ('emcon','Emission control','Apply emission control and check which automatic actions the station can still take.'),
  ('rlsu','Robust link setup','Use the 3G modem to establish the link and test delivery in both directions.'),
  ('follow-on','Follow-on channels','Set up the link on the calling channel and move traffic to the assigned channel.'),
- ('voice','Digital voice','Send a Codec2 700C clip both ways. The audio here is the modem signal at each receiver.'),
+ ('voice','Digital voice','Compare the original voice, the modem signal and the decoded Codec2 700C speech in both directions.'),
  ('scan-services','Worked services','Change the services in Settings, check the new list and restore the original selection.'),
  ('word-label','Channel labels','Check how the scanner and controller record the channel of each received ALE word.'),
  ('payload-modes','Payload modes','Use station A’s own receiver to check each configured numeric mode in Compose.'),

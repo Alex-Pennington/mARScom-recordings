@@ -12,10 +12,10 @@ const { chapters, fps, frames } = recording;
 const duration = frames / fps;
 const shots = chapters.flatMap((chapter, i) =>
   chapter.shots.map(([start, name, note, type]) => ({start, name, note, type, chapter: i})));
-const audio = shots.filter(shot => shot.type === 'audio');
+const audio = shots.filter(shot => shot.type === 'audio' || shot.type === 'speech');
 const tracks = [chapters, shots, audio];
 const labels = ['Chapters', 'Shots', 'Audio'];
-const mediaURL = 'output/phase-D/T6-software.mp4';
+const mediaURL = byId('full-film').href;
 const pad = n => String(n).padStart(2, '0');
 const clock = seconds => pad(Math.floor(seconds / 60)) + ':' + pad(Math.floor(seconds) % 60);
 const atFrame = (entries, frame) => entries.findLastIndex(item => item.start <= frame);
@@ -48,8 +48,9 @@ function render() {
   rows.clear();
   tracks[mode].forEach((entry, i) => {
     const index = pad(i + 1);
-    const title = mode === 2 ? entry.note : entry.name;
-    const detail = mode === 2 ? pad(entry.chapter + 1) + ' · ' + entry.name : entry.note;
+    const receive = mode === 2 && entry.note.startsWith('Receive ');
+    const title = receive ? entry.note : entry.name;
+    const detail = mode === 2 ? pad(entry.chapter + 1) + ' · ' + (receive ? entry.name : entry.note) : entry.note;
     const timestamp = clock(Math.round(entry.start / fps));
     if (filter && ![index, title, detail, timestamp].join(' ').toLowerCase().includes(filter)) return;
     const row = document.createElement('button');
@@ -77,10 +78,17 @@ function render() {
   list.replaceChildren(fragment);
   list.scrollTop = 0;
   markCue();
+  revealNextAudio();
+}
+
+function revealNextAudio() {
+  if (mode !== 2 || active || query.value.trim()) return;
+  const next = rows.get(audio.find(cue => cue.start >= frame()));
+  if (next) list.scrollTop = next.offsetTop;
 }
 
 function markCue() {
-  // In the audio view mark only actual receive intervals, never the silence between them.
+  // In the audio view mark only recorded audio, never the silence between them.
   const track = mode === 2 ? shots : tracks[mode];
   const entry = track[atFrame(track, frame())];
   const current = rows.get(entry);
@@ -110,13 +118,14 @@ if (window.ResizeObserver) new ResizeObserver(revealActive).observe(list);
 function sync() {
   const n = frame();
   const i = Math.max(0, atFrame(chapters, n));
-  if (i !== chapter) {
+  const changed = i !== chapter;
+  if (changed) {
     chapter = i;
     const current = chapters[i];
     byId('position').textContent = 'Chapter ' + pad(i + 1) + ' / ' + chapters.length;
     byId('current-title').textContent = current.name;
     byId('description').textContent = current.description;
-    byId('clip').href = 'output/phase-D/chapters/' + current.file;
+    byId('clip').href = 'output/phase-D/chapters/' + current.file + (current.file === '13-voice.mp4' ? '?v=6f270b063cd9' : '');
     byId('clip').firstChild.textContent = 'Chapter ' + pad(i + 1);
     byId('skip').disabled = i === chapters.length - 1;
     byId('prev').disabled = i === 0;
@@ -127,6 +136,7 @@ function sync() {
   byId('elapsed').textContent = clock(waitingAt === null ? now() : Math.round(waitingAt));
   seek.setAttribute('aria-valuetext', clock(now()) + ' · ' + chapters[i].name);
   markCue();
+  if (changed) revealNextAudio();
 }
 
 function selectMode(i) {

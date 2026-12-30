@@ -2,7 +2,7 @@
   "chapter": 13,
   "title": "Digital voice",
   "file": "13-voice.mp4",
-  "sha256": "d0fec11ddb34ef95ceb397450f479ae77ab9f6c748615bf0590b9345d8d7daa1",
+  "sha256": "6f270b063cd91ebcb7500e62e483f91e12eda123babe3b57ac21926d5143a227",
   "frames": 2290,
   "seconds": 76.333,
   "shots": 31,
@@ -13,25 +13,67 @@
   ],
   "audio_hz": 48000,
   "decoded_peak": [
-    6030,
-    5804
+    10795,
+    10795
   ],
   "channels": [
-    "A receive",
-    "B receive"
+    "A receive and centered speech",
+    "B receive and centered speech"
   ],
   "link_audio": [
     {
       "start_frame": 895,
       "frames": 100,
       "receiver": "B",
-      "source_correlation": 0.99881
+      "source_correlation": 0.999
     },
     {
       "start_frame": 1745,
       "frames": 100,
       "receiver": "A",
-      "source_correlation": 0.99431
+      "source_correlation": 0.99523
+    }
+  ],
+  "speech_audio": [
+    {
+      "start_frame": 730,
+      "frames": 105,
+      "offset": 23520,
+      "samples": 111120,
+      "stage": "Original voice",
+      "sender": "A",
+      "receiver": "B",
+      "source_correlation": 0.99992
+    },
+    {
+      "start_frame": 1215,
+      "frames": 105,
+      "offset": 23520,
+      "samples": 109440,
+      "stage": "Decoded voice",
+      "sender": "A",
+      "receiver": "B",
+      "source_correlation": 0.99987
+    },
+    {
+      "start_frame": 1580,
+      "frames": 105,
+      "offset": 23520,
+      "samples": 111120,
+      "stage": "Original voice",
+      "sender": "B",
+      "receiver": "A",
+      "source_correlation": 0.99994
+    },
+    {
+      "start_frame": 2065,
+      "frames": 105,
+      "offset": 23520,
+      "samples": 109440,
+      "stage": "Decoded voice",
+      "sender": "B",
+      "receiver": "A",
+      "source_correlation": 0.99989
     }
   ]
 }

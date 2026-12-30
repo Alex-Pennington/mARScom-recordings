@@ -36,7 +36,7 @@ def story(final=True):
         box(x,y+h,w,30,'#1D3036')
         text(clock(s['first']/30),x+9,y+h+20,12,'mono','#66E2C2')
         label=s['title']
-        if s['kind']=='audio':label='Receive audio  /  '+s['rx']
+        if s['kind']=='audio' and not s.get('stage'):label='Receive audio  /  '+s['rx']
         if s.get('closing'):label='Station readback'
         text(label,x+67,y+h+20,12,'bold')
     pos=pages=0
@@ -53,7 +53,17 @@ def story(final=True):
         text(name,34,76,29,'bold')
         text(clock(spec['frames']/30)+'    /    '+str(len(shots))+' shots',1084,73,14,'mono','#A6B8BD',True)
         text(desc,34,106,14,'reg','#D0DDDB')
-        if len(shots)<=2:
+        if i==13:
+            cues=[s for s in shots if s.get('stage')]
+            assert [(s['tx'],s['stage']) for s in cues]==[(k,j) for k in 'AB' for j in (1,2,3)]
+            for row,heading in enumerate(('Station A to station B','Station B to station A')):
+                y=145+295*row
+                text(heading,34,y,16,'bold','#66E2C2' if not row else '#FFB95B')
+                for col in range(3):
+                    draw(cues[3*row+col],34+355*col,y+13,340)
+            text('“Software test. Station check.”',34,728,17,'bold')
+            text('Both voice clips play in the center. The modem signal plays on the receiving station’s channel.',34,755,14,'reg','#D0DDDB')
+        elif len(shots)<=2:
             draw(shots[0],34,143,672)
             if len(shots)>1:draw(shots[1],721,143,365)
             card=next((s for s in shots if s['kind']=='card'),None)

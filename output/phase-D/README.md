@@ -2,9 +2,9 @@
 
 [**Full recording · 38:52**](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/T6-software.mp4) · [Storyboard](T6-storyboard.pdf) · [Chapter player](T6-review.html) · [Test results](test-results.json) · [Playback checks](verified.json) · [SHA-256](SHA256SUMS)
 
-Download the full MP4 and `T6-review.html` into the same folder to browse the chapters, shots and modem bursts offline. Open the HTML file in a recent browser. The standalone MP4 also contains chapter markers.
+Download the full MP4 and `T6-review.html` into the same folder to browse the chapters, shots and audio cues offline. Open the HTML file in a recent browser. The standalone MP4 also contains chapter markers.
 
-The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.
+The two stations use synthetic call signs. Modem signals play at their original speed, with station A on the left and station B on the right. In chapter 13, the original and decoded voices play through both channels. Short screens and prompts stay up longer for reading.
 
 The software stand uses simulated radios, local processes and test service tables. Chapters marked **Offline fixture** show results from the named automated checks. Hardware installation, physical scanner performance, RF output, antenna loads and WWV synchronization remain outside this run.
 
@@ -33,7 +33,7 @@ The software stand uses simulated radios, local processes and test service table
 | 10 | [Emission control](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/10-emcon.mp4) | 15:23 | 02:56 | Apply emission control and check which automatic actions the station can still take. |
 | 11 | [Robust link setup](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/11-rlsu.mp4) | 18:19 | 06:07 | Use the 3G modem to establish the link and test delivery in both directions. |
 | 12 | [Follow-on channels](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/12-follow-on.mp4) | 24:26 | 03:56 | Set up the link on the calling channel and move traffic to the assigned channel. |
-| 13 | [Digital voice](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/13-voice.mp4) | 28:22 | 01:16 | Send a Codec2 700C clip both ways. The audio here is the modem signal at each receiver. |
+| 13 | [Digital voice](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/13-voice.mp4) | 28:22 | 01:16 | Compare the original voice, the modem signal and the decoded Codec2 700C speech in both directions. |
 | 14 | [Worked services](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/14-scan-services.mp4) | 29:38 | 01:16 | Change the services in Settings, check the new list and restore the original selection. |
 | 15 | [Channel labels](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/15-word-label.mp4) | 30:54 | 00:10 | Check how the scanner and controller record the channel of each received ALE word. |
 | 16 | [Payload modes](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/16-payload-modes.mp4) | 31:04 | 01:31 | Use station A’s own receiver to check each configured numeric mode in Compose. |

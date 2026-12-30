@@ -8,7 +8,9 @@ The stations are local processes with synthetic identities. The same appliance c
 
 The film holds short prompts, combines repeated navigation keys and shortens idle waits. A key badge shows the captured input for a shot. Text can arrive as typed characters or in one insertion. In particular, inserting the long ARQ test body in one operation lets the rest of the browser test proceed within the live link timeout. The harness still checks the full payload. The screen times in the edit cannot be used to judge protocol timing.
 
-The waveform shows a 20 ms window on the indicated receiver. The source tracks are the two native 48 kHz L16 RTP streams on the simulated air path. We retain sample spacing during each burst, pad the editorial holds with silence and apply the pilot's 9 dB listening reduction at AAC encoding. There is no microphone or desktop mix. Digital voice uses a 2.3-second synthetic speech clip generated with FFmpeg's flite filter and encoded by the station’s Codec2 700C path. Playback is checked at both receivers. The film carries the modem bursts. No separately licensed MELPe library was installed.
+The modem waveform shows a 20 ms window on the indicated receiver. The source tracks are the two native 48 kHz L16 RTP streams on the simulated air path. We retain sample spacing during each burst, pad the editorial holds with silence and apply the pilot's 9 dB listening reduction at AAC encoding. There is no microphone or desktop mix.
+
+Digital voice uses a 2.3-second synthetic speech clip generated with FFmpeg's flite filter and encoded by the station’s Codec2 700C path. For each direction, Chapter 13 plays the source WAV, the original received modem burst, then the PCM returned by the receiving station’s playback check. Both receivers returned 18,240 samples matching the reference decode. The edit resamples the 8 kHz speech to 48 kHz with SciPy and centers it. The modem signal stays on the receiving side. No separately licensed MELPe library was installed.
 
 ## Coverage
 
@@ -25,7 +27,7 @@ The offline cards summarize assertions from the named passing test suites. A pas
 
 ## Reproduce the workflow
 
-Use a Linux x86-64 host with the [pilot dependencies and source access](../pilot/README.md), Chromium, FFmpeg with flite and libx264, DejaVu and Open Sans fonts, dpkg-deb and libcodec2 1.2. The helper can extract Debian's matching Codec2 command-line package locally. Start at the repository root. Build and capture need local multicast and loopback ports. Use a dedicated work directory. The runner creates temporary fixture directories, uses no physical device and does not invoke the hardware menu.
+Use a Linux x86-64 host with the [pilot dependencies and source access](../pilot/README.md), Chromium, SciPy, FFmpeg with flite and libx264, DejaVu and Open Sans fonts, dpkg-deb and libcodec2 1.2. The helper can extract Debian's matching Codec2 command-line package locally. Start at the repository root. Build and capture need local multicast and loopback ports. Use a dedicated work directory. The runner creates temporary fixture directories, uses no physical device and does not invoke the hardware menu.
 
 ```bash
 bash pilot/build.sh
@@ -44,8 +46,8 @@ The argument after a colon names a new take directory. Existing takes are never 
 ```bash
 PROOF=1 bash production/render.sh {1..22}
 python production/story.py --proof
-bash production/render.sh 1 2 3 4 5 6 7 14 15 16 19 20
-CRF=25 bash production/render.sh 10 13 17 22
+bash production/render.sh 1 2 3 4 5 6 7 13 14 15 16 19 20
+CRF=25 bash production/render.sh 10 17 22
 CRF=27 bash production/render.sh 8 18 21
 CRF=28 bash production/render.sh 12
 CRF=29 bash production/render.sh 9 11
@@ -55,6 +57,7 @@ python production/evidence.py
 python production/assemble.py
 python production/player.py
 python production/review.py
+python player/cues.py
 (cd output/phase-D && sha256sum -c SHA256SUMS)
 ```
 

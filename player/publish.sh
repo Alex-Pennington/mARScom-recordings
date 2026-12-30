@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 revision=$(git rev-parse HEAD)
 prefix=output/phase-D
-files=(.nojekyll index.html player/{cues.js,player.js,site.css,radio.webp,mark.svg}
+files=(.nojekyll index.html embed.html player/{example.css,cues.js,player.js,site.css,radio.webp,mark.svg}
        "$prefix"/{T6-software.mp4,T6-storyboard.pdf,chapters})
 for file in "${files[@]}"; do git cat-file -e "$revision:$file"; done
 if [[ $(git ls-tree -r --name-only "$revision" "$prefix/chapters/" | grep -cE '[.]mp4$') != 22 ]]; then

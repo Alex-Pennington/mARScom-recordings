@@ -1,5 +1,9 @@
 # mARScom recordings
 
+[**Watch the T6 recording online**](https://alex-pennington.github.io/mARScom-recordings/) · [Embed on marscom.app](EMBED.md) · [Try the iframe](https://alex-pennington.github.io/mARScom-recordings/embed.html)
+
+Select a chapter or search the screen and audio cues. **Next transmission** skips quiet checks. **Share** provides a link or iframe that can start at a specific chapter.
+
 ## T6 · Software-only sequence
 
 [**Full recording · 38:52**](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/T6-software.mp4) · [22 individual videos and start times](output/phase-D/) · [Storyboard PDF](output/phase-D/T6-storyboard.pdf) · [Offline player](output/phase-D/T6-review.html)

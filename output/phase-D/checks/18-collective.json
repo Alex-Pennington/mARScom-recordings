@@ -1,0 +1,49 @@
+{
+  "chapter": 18,
+  "title": "Collective calls",
+  "file": "18-collective.mp4",
+  "sha256": "36f35286dabd4b69d35457eea3875fda1e9e5e7fde7eb384809d94157e9b7430",
+  "frames": 3120,
+  "seconds": 104.0,
+  "shots": 35,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    3889,
+    3893
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": [
+    {
+      "start_frame": 1065,
+      "frames": 225,
+      "receiver": "A",
+      "source_correlation": 0.99959
+    },
+    {
+      "start_frame": 1290,
+      "frames": 110,
+      "receiver": "B",
+      "source_correlation": 0.99953
+    },
+    {
+      "start_frame": 1875,
+      "frames": 155,
+      "receiver": "A",
+      "source_correlation": 0.99951
+    },
+    {
+      "start_frame": 2505,
+      "frames": 145,
+      "receiver": "A",
+      "source_correlation": 0.9996
+    }
+  ]
+}

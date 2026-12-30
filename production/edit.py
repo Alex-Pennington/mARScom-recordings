@@ -304,6 +304,14 @@ def make(i,part=None):
           ('Receipt','The return receipt reached station B and showed delivered.'),
           ('Reply timing','The controller logged unexpected data ACK timeouts in both directions.')],'agent_walk.py    /    run_arq_case    ·    B calls A    /    Timing check failed',11)
         shots[-1]['results']=['PASS','PASS','TIMEOUT']
+    if i==11 and status=='pass':
+        labels=[s['label'] for ph in report['phases'] for s in ph['steps'] if s['result']=='pass']
+        for phrase in ('establish the link using RLSU within','message and receipt both reach delivered','both RLSU links are down'):
+            assert sum(phrase in s for s in labels)==2
+        card('ROBUST LINK SETUP','Two 3G links',[
+          ('Response window','The controllers established both links within the required reply window.'),
+          ('Message and receipt','Both kiosks showed delivery of the outgoing message and its return receipt.'),
+          ('Release','The controllers cleared both links. Automatic ALE answers were off at the end.')],'agent_walk.py    /    run_arq_case    ·    RLSU and ARQ',10)
     if i==12 and status=='pass':
         labels=[s['label'] for ph in report['phases'] for s in ph['steps'] if s['result']=='pass']
         for phrase in ('both links move to QAF1','every burst on QAF1','neither holds a link or a claim'):

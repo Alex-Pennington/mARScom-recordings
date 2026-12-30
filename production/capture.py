@@ -186,7 +186,7 @@ def run():
             # Attempt both independent directions even when one times out.
             import types,rlsu_leg
             env['GALE_T1_RLSU']='1'
-            for rev in (False,True):
+            for rev in ((True,) if os.getenv('ONE_WAY')=='A' else (False,True)):
                 aw.run_arq_case(summary,rundir,st,env,say,reply_windows=True,reverse=rev)
             for x in st.st:
                 io=types.SimpleNamespace(api=lambda req,x=x:rt.api_call(x.s['api'],req))

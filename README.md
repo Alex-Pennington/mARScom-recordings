@@ -1,5 +1,9 @@
 # mARScom recordings
 
+## T6 · Software-only sequence
+
+[**Watch the Phase D chapters**](output/phase-D/) in choice 6 order. Each file uses the pilot’s 1080p layout. The recording combines local appliance runs with labeled offline fixtures for equipment-specific checks.
+
 ## T1 · Message and receipt
 
 [**Play or download the 59-second pilot**](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/T1-preview.mp4) · [Storyboard PDF](output/T1-storyboard.pdf) · [Download the interactive player](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/T1-review.html)

@@ -11,3 +11,9 @@
 /next-output/
 node_modules/
 __pycache__/
+
+/production/node_modules
+/production/edits/
+/production/fixtures/
+/production/takes/
+/production/.pair-lock*

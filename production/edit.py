@@ -1,0 +1,251 @@
+"""Generate an edit and a stereo PCM master for each part, retaining sample-clock time in every burst."""
+import sys,os,math,json,re,itertools,collections
+from pathlib import Path
+import numpy as np
+from scenes import ROWS,CARDS,TAKES,fname
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parent/'pilot'))
+from inspect_take import data,writewav,HZ
+ROOT=Path(os.getenv('ROOT',here.parent))
+P=ROOT/'production'
+def get(p):return json.loads(p.read_text())
+def side(e):return 'A' if '101/' in e.get('url','') else 'B'
+def fix(s):
+    return {'ArrowRight':'→','ArrowLeft':'←','ArrowUp':'↑','ArrowDown':'↓','Escape':'Esc',' ':'Space','Backspace':'Bksp'}.get(s,s.replace('text:',''))
+def compress(keys):
+    out=[]
+    for raw,grp in itertools.groupby(keys):
+        n=len(list(grp))
+        k=fix(raw)
+        if n>1:k+=' ×'+str(n)
+        out.append(k)
+    return out
+def title_for(keys,scr,question):
+    k=keys[-1]
+    if k=='y':return 'Confirm the request','The station accepts the confirmation key. Watch the status line for its response.'
+    if k=='F8' and 'F10' in keys:return 'Return to Operate','F10 brings up the start screen. F8 switches the station back to Operate.'
+    if k=='K':return 'Request a receipt','The station asks for confirmation before returning a receipt to the sender.'
+    if k=='Ctrl+Enter':return 'Review the prompt','Read the confirmation panel before the next key. The station waits for approval.'
+    if question:return 'Check the prompt','The confirmation panel stays on screen so you can read the request before the next key.'
+    if k.startswith('text:'):return 'Enter the response','The test enters the requested text in the station’s active field.'
+    if k=='F2':return 'Open Compose','The station opens a new message for the other end of the link.'
+    if k=='F5':return 'Follow the outbox','The outgoing queue shows the current delivery state.'
+    if k=='F3' or 'F3' in keys:return 'Check the inbox','The receiving station opens its incoming messages.'
+    if k=='ArrowRight' and scr=='MSG-VIEW':return 'Inspect the message','Move through the received message tabs and inspect the details.'
+    if k=='Enter' and scr=='MSG-VIEW':return 'Read the message','Check the selected message and its delivery details.'
+    if k=='r' and scr=='BOOK':return 'End the link','The caller asks to release the current link from the station book.'
+    if k=='l' and scr=='BOOK':return 'Set up the call','The station book offers the available calling options for this address.'
+    if k=='F10':return 'Back to Start','F10 returns to the start screen in the current layer.'
+    if k=='F8':return 'Switch layers','F8 switches between station setup and operation.'
+    if k in ('Escape','Esc'):return 'Close the panel','Escape leaves the current panel without confirming a new action.'
+    if k.startswith('Arrow') or k=='Home':return 'Select the row','The highlight follows the selection in the active list.'
+    if scr=='SETTINGS' and k=='Space':return 'Change the selection','Space toggles the highlighted service. The change still needs confirmation.'
+    if k=='Tab':return 'Move to the next field','Tab moves the cursor through the active form.'
+    return {'SETTINGS':('Station settings','Check the current configuration and the options available to the operator.'),
+    'STEPS':('Station steps','The screen lists the available steps and their current state.'),
+    'BOOK':('Station book','Check the selected station and the link state in the book.'),
+    'MAIN':('Station status','The start screen shows the operating layer and the current station state.'),
+    'MSG-COMPOSE':('Prepare the message','Check the active message fields and the selected transmission options.'),
+    'MSG-OUTBOX':('Check delivery','Read the outgoing queue to see how far the message has progressed.'),
+    'MSG-VIEW':('Inspect the record','Read the selected message and its status on the station screen.'),
+    'MSG-INBOX':('Read the inbox','The inbox lists incoming messages and receipts.'),
+    'BBS-SETUP':('Automatic operation','Review the settings for the station’s automatic responses.')}.get(scr,('Station controls','Follow the key sequence in the active panel and check the resulting station state.'))
+
+def make(i):
+    slug,title,desc=ROWS[i-1]
+    target=P/'edits'/fname(i);target.mkdir(parents=True,exist_ok=True)
+    t=TAKES.get(i)
+    take=P/'takes'/t if t else None
+    shots=[];sounds={};meta={};calls={}
+    def add(kind,duration,**kw):
+        shots.append(dict(kind=kind,frames=int(math.ceil(duration*6))*5,**kw))
+    def card(tag,heading,rows,ref,duration=9):
+        add('card',duration,tag=tag,title=heading,rows=rows,ref=ref)
+    def cards():
+        for suite,heading,items in CARDS.get(i,[]):
+            tests=get(P/'fixtures'/(suite+'.json'))
+            assert tests['passed'] and tests['count']
+            name='test_'+suite+'.py'
+            if tests['case']:name+='  /  '+tests['case']
+            card('OFFLINE FIXTURE',heading,items,f"{name}    ·    {tests['count']} tests passed",10)
+    if t:
+        report=get(take/'result.json')
+        status=report['result']
+        calls={s['key'].upper():s['call'] for s in get(take/'stations.json')}
+        events=sorted(map(json.loads,(take/'events').read_text().splitlines()),key=lambda e:e['ms'])
+        frames=[e for e in events if 'f'in e]
+        # Ignore Chrome's first navigation paint. StandIO only records after the kiosk is ready.
+        usable=[e for e in frames if e['source']=='cdp' or int(e['f'].split('-')[-1].split('.')[0])>=3]
+        def files(when,focus=None):
+            out={}
+            for k in 'AB':
+                candidates=[f for f in usable if side(f)==k]
+                if not candidates:continue
+                before=[f for f in candidates if f['ms']<=when]
+                if not before:
+                    # A ready view of the peer before its first action.
+                    limit=next((e['ms'] for e in events if 'key'in e and side(e)==k),10**16)
+                    before=[f for f in candidates if f['ms']<=limit] or candidates[:1]
+                out[k]=before[-1]['f']
+            if focus:out[side(focus)]=focus['f']
+            return out
+        def intro():
+            fs=files(next((e['ms']-1 for e in events if 'key'in e),10**16))
+            if fs:add('intro',4.8,title=title,desc=desc,files=fs)
+        def view(k,title,desc,tag,duration=5):
+            add('screen',duration,side=k,files=files(10**16),title=title,desc=desc,tag=tag,keys=[])
+    else:status='fixture'
+    if i==1:
+        intro()
+        card('LOCAL STATIONS','Core and service checks',[
+         ('Station A','The line API answered for '+calls['A']+'. Its core accepted the test service tables.'),
+         ('Station B','The line API answered for '+calls['B']+'. Its core accepted the same three services.'),
+         ('Test setting','The temporary tables belong to the user running the software stand.')],'appliance-core    /    --check-services    ·    Both stations passed')
+    elif i==3 or i==4:
+        k='A' if i==3 else 'B'
+        view(k,title,desc,'LOCAL STARTUP',6)
+        if i==3:
+            assert get(P/'fixtures/fresh_station.json')['passed']
+            card('OFFLINE FIXTURE','Fresh station setup',[
+             ('Channel plan','Load the fixture’s channel rows into the temporary station.'),
+             ('Station update','Apply the test checkout and verify its records.'),
+             ('Dummy load','Check the simulated operator confirmation during setup.')],'test_fresh_station.py    /    StationRun    ·    23 tests passed')
+    elif i==5:
+        intro()
+        counts={p['name'][0]:p['steps'][0]['evidence'][0] for p in report['phases'] if 'incoming RTP' in p['name']}
+        card('LOCAL STATIONS','Receive path ready',[
+         ('Station A',calls['A']+' matched its service address. The live modem reported '+counts['a']+' packets.'),
+         ('Station B',calls['B']+' matched its service address. The live modem reported '+counts['b']+' packets.'),
+         ('Pair ready','Each core answered the address check before the two-way message test.')],'agent_walk.py    /    address_step    ·    rt_stand.py    /    live_status')
+    elif i==6:
+        view('A',title,desc,'SIMULATED FT-897D',4)
+        f=report['phases'][-1]
+        assert len(f['steps'])==8 and f['result']=='pass'
+        card('CONTROLLER CHECK','Set the front end',[
+         ('First read','The controller set the front end at startup and preserved the adjacent bytes.'),
+         ('Repeat read','A second check found the correct setting and skipped the write.'),
+         ('Panel change','The controller corrected a new setting and read the value back.')],'agent_walk.py    /    run_frontend_case    ·    Checks 1–4')
+        card('CONTROLLER CHECK','Check fault handling',[
+         ('Write refused','The simulated radio ignored the write. The check returned exit code 1.'),
+         ('Read refused','The read timed out. The check returned exit code 2 and wrote nothing.'),
+         ('Recovery','Each time the radio responded again, the controller restored the setting.')],'agent_walk.py    /    run_frontend_case    ·    Checks 5–8')
+    elif t:
+        if i!=22:intro()
+        if i==17:
+            view('A',title,desc,'CONTROLLER READ')
+        if i not in (17,22):
+            for k in 'AB':
+                sounds[k],meta[k]=data(take/(k+'.rtp'))
+            audio=sorted((a,b,k) for k in 'AB' for a,b in meta[k]['bursts'])
+        else:audio=[]
+        windows=[]
+        for a,b,k in audio:
+            if windows and a-windows[-1][1]<.86 and k==windows[-1][2]:
+                windows[-1][1]=b
+            else:windows.append([a,b,k])
+        moves=[]
+        for j,(a,b,k) in enumerate(windows):
+            left=min(.34,(a-windows[j-1][1])/2) if j else .34
+            right=min(.42,(windows[j+1][0]-b)/2) if j+1<len(windows) else .42
+            start=a-max(0,left)
+            moves.append((start*1000,'audio',dict(rx=k,ms=start*1000,duration=b+max(0,right)-start)))
+        boundary=next((e['ms'] for e in events if e.get('note','').startswith('LQA database read')),10**16)
+        keys=[e for e in events if 'key'in e and ((e['ms']>=boundary)==(i==22))]
+        # Combine an uninterrupted typed run. Keep prompts separate from their confirmations.
+        grouped=[]
+        for e in keys:
+            key=e['key']
+            if grouped:
+                last=grouped[-1][-1];seq=[x['key']for x in grouped[-1]]
+                prev=last['key']
+                gap=e['ms']-last['ms']
+                typing=len(key)==1 and gap<175 and len(prev)==1 and e['source']=='pw' and key not in ('K','y')
+                arrow=key.startswith('Arrow') or key=='Home'
+                stack=(key==prev and arrow) or (key in ('F10','F8') and prev in ('F8','F10')) or (key in ('x','b','p','s') and prev in ('F10','x')) or (key in ('l','ArrowDown','ArrowUp') and prev=='Home') or (prev=='F3' and key=='Home') or (key=='Enter' and prev.startswith('text:'))
+                if key==prev and key=='F8':stack=False
+                if e['id']==last['id'] and gap<3200 and (typing or (stack and len(seq)<6)):
+                    grouped[-1].append(e);continue
+            grouped.append([e])
+        byid=collections.defaultdict(list)
+        for f in usable:byid[f['id']].append(f)
+        for j,g in enumerate(grouped):
+            first,last=g[0],g[-1];k=side(first);end=last['ms']
+            seq=[x['key'] for x in g]; klist=compress(seq)
+            typing=len(g)>=2 and all(len(x)==1 for x in seq)
+            if typing:klist=[''.join(seq)]
+            nxt=next((row[0] for row in grouped[j+1:] if row[0]['id']==first['id']),{})
+            limit=nxt.get('ms',end+4600)
+            same=byid[first['id']]
+            if not same:
+                print('Missing page',first['id']);continue
+            after=[e for e in same if end<e['ms']<=min(limit,end+2300)]
+            q=next((e for e in reversed(after) if e.get('q') and seq[-1]!='y'),None)
+            fallback=[e for e in same if e['ms']>end]
+            focus=q or (after[-1] if after else (fallback[0] if fallback else same[-1]))
+            scr=focus.get('screen') or nxt.get('screen') or last.get('screen') or 'KIOSK'
+            if scr=='KIOSK' and seq[-1]=='F5':scr='MSG-OUTBOX'
+            heading,note=title_for(seq,scr,q)
+            if typing:
+                heading='Enter the address' if klist[0] in calls.values() else 'Fill the message'
+                note='The operator enters the other station’s call sign.' if klist[0] in calls.values() else 'The typed text is held on screen so it can be checked at the receiving station.'
+            if seq[-1].startswith('insert:'):
+                klist=['Insert text'];heading='Insert the test payload'
+                note='The full '+str(len(seq[-1])-7)+'-character message goes into the active field in one operation.'
+            if seq[-1].startswith('Click'):
+                klist=['Click'];heading='Open the receive log' if i==16 else 'Select the control'
+                note='The test opens the receiver log to check the decoded transmission.' if i==16 else 'The test selects this control with the pointer.'
+            if seq[-1]=='y' and i==7:
+                heading='Confirm the send';note='The sender confirms the queued transmission. F5 opens the outgoing queue next.'
+            if i==7 and seq==['Enter'] and last.get('screen')=='MSG-OUTBOX':
+                heading='Receipt confirmed';note='The Arrived? panel connects the returned receipt to the original message.'
+            if seq==['F2'] and i==16:heading='Select a payload mode';note='The test opens Compose and fills the form for the next configured mode.'
+            if seq==['ArrowRight']*3:
+                heading='Inspect reception details';note='Step through the decoded text, events and message properties.'
+            seconds=3.2 if q or seq[-1]=='Ctrl+Enter' or typing or heading=='Receipt confirmed' else 2.15
+            if i!=7 and len(grouped)>30 and seconds<3:seconds=1.8
+            moves.append((first['ms'],'screen',dict(title=heading,desc=note,keys=klist,tag=scr,side=k,ms=focus['ms'],files=files(focus['ms'],focus),duration=seconds)))
+        for _,kind,opts in sorted(moves,key=lambda v:v[0]):
+            sec=opts.pop('duration')
+            if kind=='screen':
+                add(kind,sec,**opts);continue
+            k=opts['rx']; start=opts['ms']; nextfiles=[]
+            for tick in range(math.ceil(sec*6)):
+                pair=files(start+tick*1000/6)
+                if not nextfiles or nextfiles[-1][1]!=pair:nextfiles.append((tick,pair))
+            add('audio',sec,title='Local receive loop' if i==16 else title,files=nextfiles[len(nextfiles)//2][1],film=nextfiles,**opts)
+        if i==22:cards()
+        if i in (7,8,9,10,11,12,13,14,16,18,21) and frames:
+            fs=files(boundary-1)
+            add('intro',4,title=title,desc=ENDING[i],files=fs,closing=True)
+    if i!=22:cards()
+    pos=0
+    for n,s in enumerate(shots):
+        s.update(num=n+1,first=pos)
+        pos+=s['frames']
+    assert pos>0
+    mixed=np.zeros((pos*1600,2),dtype='<i2')
+    for s in shots:
+        if s['kind']!='audio':continue
+        for ch,k in enumerate('AB'):
+            offset=round((s['ms']/1000-meta[k]['start'])*HZ)
+            a=s['first']*1600;b=a+s['frames']*1600
+            audio=sounds[k]
+            start=max(0,-offset);stop=min(b-a,len(audio)-offset)
+            if stop>start:mixed[a+start:a+stop,ch]=audio[offset+start:offset+stop]
+    writewav(target/'link.wav',mixed)
+    payload=dict(index=i,slug=slug,title=title,desc=desc,take=t,calls=calls,frames=pos,fps=30,shots=shots,channels=meta,result=status)
+    (target/'edit.json').write_text(json.dumps(payload,indent=2))
+    print(fname(i),status,len(shots),'shots',round(pos/30,1),'s',len([s for s in shots if s['kind']=='audio']),'audio clips')
+ENDING={7:'The original senders can now match both messages to their returned station receipts.',
+8:'Check the delivery state of the messages and receipts after the simulated frame loss.',
+9:'The test reads back the automatic receipt settings after restoring the station.',
+10:'The station reports its emission control state after the final change.',
+11:'The test reads back the ALE answer settings after the robust link exchanges.',
+12:'Check the station book after traffic returns from the follow-on channel.',
+13:'The test compares the received audio with a direct Codec2 decode at each end.',
+14:'Both stations once again work the three services they had at the start.',
+16:'The receiver log records the result for each numeric payload mode in the test table.',
+18:'The controller records the responses to the group call, AnyCall and AllCall.',
+21:'The test compares channel rankings with the channel selected for the next call.'}
+if __name__=='__main__':
+    for ix in sys.argv[1:]:make(int(ix))

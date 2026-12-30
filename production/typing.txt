@@ -1,0 +1,4 @@
+    if (t.length>80) {
+      await this.page.evaluate((text)=>console.info('T1KEY:'+JSON.stringify({ms:Date.now(),url:location.href,key:'insert:'+text,screen:document.querySelector('[data-testid=screen-id]')?.textContent})),t);
+      await this.page.keyboard.insertText(t);
+    } else await this.page.keyboard.type(t);

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+export ROOT="${ROOT:-$(dirname "$here")}"
+source "$ROOT/pilot/env.sh"
+dest="$here/../output/phase-D/chapters"
+mkdir -p "$dest"
+for n in "$@"; do
+  python "$here/edit.py" "$n"
+  match=(production/edits/$(printf '%02d' "$n")-*)
+  dir=${match[0]}
+  out="$dest/$(basename "$dir").mp4"
+  mkdir -p "$dir/proof"
+  node "$here/video.mjs" "$dir" proof
+  if [ "${PROOF:-0}" == 1 ];then continue;fi
+  node "$here/video.mjs" "$dir" | ffmpeg -hide_banner -loglevel error -y -f rawvideo -pixel_format rgba -s 1920x1080 -framerate 6 -i pipe:0 -i "$dir/link.wav" -vf 'fps=30,format=yuv420p' -c:v libx264 -preset veryfast -crf "${CRF:-24}" -g 240 -threads 3 -af 'volume=-9dB' -c:a aac -b:a 160k -movflags +faststart "$dir/chapter.mp4"
+  cp "$dir/chapter.mp4" "$out"
+done

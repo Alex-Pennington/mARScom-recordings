@@ -1,0 +1,24 @@
+{
+  "chapter": 22,
+  "title": "Link quality by service",
+  "file": "22-lqa-service.mp4",
+  "sha256": "04c639d29d11d1c1c4ca4f2e35622e867f6907c3a019065943799cb36305eaed",
+  "frames": 865,
+  "seconds": 28.833,
+  "shots": 7,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

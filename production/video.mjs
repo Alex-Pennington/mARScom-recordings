@@ -109,8 +109,9 @@ function card(c){
     const rows=g.measureText(b).width>974
     const bottom=paragraph(b,691,y+(rows?77:99),974,32,46,'#deebe9',500)
     if(bottom>y+175)throw Error('long row '+b)
-    rect(1724,y+76,146,52,'#163b35',7)
-    txt('PASS',1797,y+102,26,accent.A,700,mono,'center')
+    const result=c.results?.[n]||'PASS'
+    rect(1724,y+76,146,52,result==='PASS'?'#163b35':'#402e19',7)
+    txt(result,1797,y+102,result.length>5?21:26,result==='PASS'?accent.A:accent.B,700,mono,'center')
   }
   rect(48,841,1824,2,line)
   txt(c.ref,48,916,25,mute,500,mono)
@@ -190,7 +191,7 @@ async function dual(c,j,i){
   }else{
     let level=0
     for(let j=0;j<1600;j++)level=Math.max(level,Math.abs(sample(i*1600+j,rx)))
-    txt('RTP   /   SIMULATED AIR',48,735,22,mute,700,mono)
+    txt(c.early?'CONTROLLER AUDIO   /   KIOSK REFERENCE':'RTP   /   SIMULATED AIR',48,735,22,mute,700,mono)
     txt(edit.index===16?'Station A  →  local RX':'Station '+(rx==='A'?'B':'A')+'  →  Station '+rx,48,809,46,light,700)
     rect(48,868,9,45,level>.005?accent[rx]:dim)
     txt(rx==='A'?'LEFT AUDIO':'RIGHT AUDIO',78,891,25,accent[rx],700,mono)

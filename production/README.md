@@ -46,7 +46,7 @@ bash production/render.sh {1..22}
 python production/verify.py {1..22}
 python production/story.py
 python production/assemble.py
-python production/index.py
+python production/review.py
 (cd output/phase-D && sha256sum -c SHA256SUMS)
 ```
 

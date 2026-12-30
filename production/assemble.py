@@ -28,7 +28,7 @@ def mux():
     (work/'parts.txt').write_text('\n'.join(parts)+'\n')
     (work/'chapters.txt').write_text('\n'.join(timeline)+'\n')
     path=d/'T6-software.mp4'
-    sp.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i','parts.txt','-i','stereo.wav','-f','ffmetadata','-i','chapters.txt','-map','0:v:0','-map','1:a:0','-map_metadata','2','-map_chapters','2','-c:v','copy','-c:a','aac','-b:a','160k','-af','volume=-9dB','-movflags','+faststart',path],cwd=work,check=True)
+    sp.run(['ffmpeg','-y','-v','error','-copyts','-f','concat','-safe','0','-i','parts.txt','-i','stereo.wav','-f','ffmetadata','-i','chapters.txt','-map','0:v:0','-map','1:a:0','-map_metadata','2','-map_chapters','2','-c:v','copy','-c:a','aac','-b:a','160k','-af','volume=-9dB','-movflags','+faststart',path],cwd=work,check=True)
     check(path,pos)
     chapters=streams(path)['chapters']
     assert len(chapters)==len(stats)

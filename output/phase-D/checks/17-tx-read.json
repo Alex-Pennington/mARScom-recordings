@@ -1,0 +1,24 @@
+{
+  "chapter": 17,
+  "title": "Transmit status",
+  "file": "17-tx-read.mp4",
+  "sha256": "9b3f545e571fa75e5e3a0406f9f82ed1c428adf8eedff8ff1f0db354b1bea950",
+  "frames": 595,
+  "seconds": 19.833,
+  "shots": 3,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

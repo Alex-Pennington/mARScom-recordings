@@ -60,6 +60,7 @@ def make(i,part=None):
     slug,title,desc=ROWS[i-1]
     target=P/'edits'/(fname(i) if not part else 'direction-'+part);target.mkdir(parents=True,exist_ok=True)
     t=part or TAKES.get(i)
+    if i==22 and not (P/'takes'/t/'result.json').exists():t=TAKES[21]
     take=P/'takes'/t if t else None
     shots=[];sounds={};meta={};calls={}
     def add(kind,duration,**kw):
@@ -184,8 +185,16 @@ def make(i,part=None):
                 prev=last['key']
                 gap=e['ms']-last['ms']
                 typing=len(key)==1 and gap<360 and len(prev)==1 and e['source']=='pw' and key not in ('K','y') and e.get('screen')=='MSG-COMPOSE'
+                if i in (8,11,12) and len(key)==len(prev)==1 and gap<1100 and e['source']=='pw' and last.get('screen')==e.get('screen')=='MSG-COMPOSE':
+                    typing=True
                 arrow=key.startswith('Arrow') or key=='Home'
                 stack=(key==prev and arrow) or (key in ('F10','F8') and prev in ('F8','F10')) or (key in ('x','b','p','s') and prev in ('F10','x')) or (key in ('l','ArrowDown','ArrowUp') and prev=='Home') or (prev=='F3' and key=='Home') or (key=='Enter' and prev.startswith('text:'))
+                if i in (8,11,12,9,10,21):
+                    if key=='Home' and prev=='F5':stack=True
+                    if key=='Enter' and prev in ('Home','F3','F5'):stack=True
+                    if key.startswith('Arrow') and prev=='Enter' and e['source']=='pw':stack=True
+                    if key=='ArrowDown' and prev=='Home':stack=True
+                    if key=='F5' and prev=='F5':stack=True
                 if key==prev and key=='F8':stack=False
                 if key==prev=='Tab':stack=True
                 if key=='Enter' and prev in ('Home','ArrowDown','ArrowUp') and e['source']=='cdp':stack=True
@@ -244,6 +253,24 @@ def make(i,part=None):
             if klist==['F10','F8'] or klist==['F10']:seconds=1.6
             if seq[-1]=='F11':seconds=3.8
             moves.append((first['ms'],'screen',dict(title=heading,desc=note,keys=klist,tag=scr,side=k,ms=focus['ms'],files=files(focus['ms'],focus),duration=seconds)))
+        if i in (8,11,12):
+            # Preserve every input. Pair field navigation with typing, and collapse
+            # repeated visits to the same message during the link checks.
+            compact=[]
+            for when,kind,opt in sorted(moves,key=lambda v:v[0]):
+                if kind=='screen' and compact and compact[-1][1]=='screen':
+                    prior=compact[-1][2]
+                    if prior['side']==opt['side'] and prior['keys']==['Tab'] and len(opt['keys'])==1 and opt['title'] in ('Enter the address','Fill the message','Insert the test payload'):
+                        opt['keys'].insert(0,'Tab')
+                        compact.pop()
+                    elif prior['side']==opt['side'] and prior['keys']==['F2'] and opt['title']=='Enter the address':
+                        opt['keys'].insert(0,'F2')
+                        compact.pop()
+                    elif prior['side']==opt['side'] and prior['keys']==opt['keys'] and prior['tag']==opt['tag'] and opt['keys'] in (['F5'],['F3']):
+                        opt['keys']*=2
+                        compact.pop()
+                compact.append((when,kind,opt))
+            moves=compact
         for _,kind,opts in sorted(moves,key=lambda v:v[0]):
             sec=opts.pop('duration')
             if kind=='screen':
@@ -252,10 +279,19 @@ def make(i,part=None):
             for tick in range(math.ceil(sec*6)):
                 pair=files(start+tick*1000/6)
                 if not nextfiles or nextfiles[-1][1]!=pair:nextfiles.append((tick,pair))
-            add('audio',sec,title='Local receive loop' if i==16 else title,files=nextfiles[len(nextfiles)//2][1],film=nextfiles,**opts)
+            add('audio',sec,early=bool(usable and start<usable[0]['ms']),title='Local receive loop' if i==16 else title,files=nextfiles[len(nextfiles)//2][1],film=nextfiles,**opts)
         if i in (7,8,9,10,11,12,13,14,16,18,21) and frames:
             fs=files(boundary-1)
             add('intro',4,title=title,desc=ENDING[i],files=fs,closing=True)
+    if part=='reply' and report['result']=='fail':
+        failed=[s for phase in report['phases'] for s in phase['steps'] if s['result']=='fail']
+        assert failed and all('live 5066 reply window' in s['label'] and 'unexpected data ACK timeout' in str(s['evidence']) for s in failed)
+        assert get(take/'arq-windows-b/leg-arq.json')['ok']
+        card('LIVE REPLY WINDOWS','Station B calls A',[
+          ('Message','Station A received the message after the test dropped the third data frame.'),
+          ('Receipt','The return receipt reached station B and showed delivered.'),
+          ('Reply timing','The controller logged unexpected data ACK timeouts in both directions.')],'agent_walk.py    /    run_arq_case    ·    B calls A    /    Timing check failed',11)
+        shots[-1]['results']=['PASS','PASS','TIMEOUT']
     if i!=22:cards()
     if i==22:card('STATION READBACK','End of the sequence',[
        ('ALE answers','Settings on both stations showed automatic ALE answers off.'),
@@ -305,8 +341,9 @@ def combine_windows():
             make(8,part)
             source=P/'edits'/('direction-'+part)
             info=get(source/'edit.json')
-            assert info['result']=='pass'
+            assert info['result']=='pass' or (part=='reply' and info['shots'][-1].get('results',[])[-1:] == ['TIMEOUT'])
             if combined is None:combined=dict(info,take=None,frames=0,shots=[],channels={k:{'bursts':[]} for k in 'AB'})
+            if info['result']!='pass':combined['result']='delivery passed, B calls A timing failed'
             for k in 'AB':combined['channels'][k]['bursts'].extend(info['channels'][k]['bursts'])
             for shot in info['shots']:
                 shot['num']=len(combined['shots'])+1

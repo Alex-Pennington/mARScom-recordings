@@ -1,0 +1,37 @@
+{
+  "chapter": 13,
+  "title": "Digital voice",
+  "file": "13-voice.mp4",
+  "sha256": "d0fec11ddb34ef95ceb397450f479ae77ab9f6c748615bf0590b9345d8d7daa1",
+  "frames": 2290,
+  "seconds": 76.333,
+  "shots": 31,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    6030,
+    5804
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": [
+    {
+      "start_frame": 895,
+      "frames": 100,
+      "receiver": "B",
+      "source_correlation": 0.99881
+    },
+    {
+      "start_frame": 1745,
+      "frames": 100,
+      "receiver": "A",
+      "source_correlation": 0.99431
+    }
+  ]
+}

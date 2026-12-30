@@ -22,7 +22,7 @@ ROWS=[
  ('air-steps','Transmit interlocks','Run the bench, push-to-talk and first transmission checks on a simulated station.'),
  ('lqa-poll','Link quality polling','Compare channel quality, add noise and check the channel selected for a call.'),
  ('lqa-service','Link quality by service','Check that a station heard on one service is scored under that service alone.')]
-TAKES={1:'setup',3:'setup',4:'setup',5:'setup',6:'setup',7:'roundtrip',8:'windows',9:'auto',10:'emcon',11:'robust',12:'follow',13:'speech',14:'scan',16:'payload',17:'status',18:'group',21:'quality',22:'quality'}
+TAKES={1:'setup',3:'setup',4:'setup',5:'setup',6:'setup',7:'roundtrip',8:'windows',9:'auto',10:'emcon',11:'robust',12:'follow',13:'speech',14:'scan',16:'payload',17:'status',18:'group',21:'quality',22:'lqa'}
 # A card lists only checks backed by the named fixture's successful unittest report.
 CARDS={
 2:[('scan_services_leg','Restore the scan plan',[

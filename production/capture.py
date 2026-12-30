@@ -7,6 +7,10 @@ S=R/'release/station'; W=S/'apps/gale-web'; B=R/'build'; web=B/'film-web'
 lane=int(os.getenv('LANE','0'))
 if lane:web=B/f'film-web-{lane}'
 label=sys.argv[1]; O=R/'production/takes'/sys.argv[2]
+if lane and label in ('lqa','collective'):
+    # Wait for the primary stand to finish any radio-timed case.
+    reserved=(R/'production/.pair-lock').open('a')
+    fcntl.flock(reserved.fileno(),fcntl.LOCK_EX)
 lock=(R/'production'/('.pair-lock'+(str(lane) if lane else ''))).open('a')
 fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
 O.mkdir(parents=True,exist_ok=False); (O/'frames').mkdir()

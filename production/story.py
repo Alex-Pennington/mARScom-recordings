@@ -1,5 +1,5 @@
 """Selected frames from the pre-render proof sheets, one page for each chapter."""
-import sys,os,json,io,math
+import sys,os,json,io,math,shutil
 from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
@@ -81,6 +81,11 @@ def story(final=True):
         c.showPage()
         pos+=spec['frames']
     c.save()
+    if final:
+        folder=p/'edits'/fname(11)
+        shots=load(folder/'edit.json')['shots']
+        cover=next((s for s in shots if s['num']>=27 and s['kind']=='audio'),shots[0])
+        shutil.copyfile(folder/'proof'/('%02d.jpg'%cover['num']),d/'T6-cover.jpg')
     assert len(PdfReader(path).pages)==pages and (pages==22 or not final)
     print(path,pages)
 if __name__=='__main__':story('--proof' not in sys.argv)

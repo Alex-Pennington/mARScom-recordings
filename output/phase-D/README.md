@@ -1,6 +1,6 @@
 # T6 · Software-only sequence
 
-**21 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
+**22 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
 
 The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.
 
@@ -8,11 +8,12 @@ The software stand uses simulated radios, local processes and test service table
 
 [Production method and test coverage](../../production/) · [Source menu](https://github.com/Alex-Pennington/mARScom/blob/d51d166178b2969479f7b0eb7e64824db623d527/tools/harness_targets.json#L376)
 
-## Checks that did not pass
+## Test exceptions and retries
 
-- **08 · ALE reply windows** — Delivery passed, B calls A timing failed.
-- **18 · Collective calls** — Group call missed its response slot, AnyCall and AllCall passed.
-- **21 · Link quality polling** — Polls and channel selection passed, manual link release failed.
+- **08 · ALE reply windows** — Both messages and receipts arrived. When B called A, the controllers logged unexpected acknowledgment timeouts in both directions.
+- **11 · Robust link setup** — Station A’s first call timed out. A new pair completed the return call and delivered the message and receipt. Both attempts are shown.
+- **18 · Collective calls** — The group call received no response in the required slot. AnyCall and AllCall passed their silence checks.
+- **21 · Link quality polling** — The call linked on the highest-ranked channel, QAF1. When the operator tried to release it, the station reported no active link. Cleanup passed.
 
 ## Recordings
 
@@ -28,6 +29,7 @@ The software stand uses simulated radios, local processes and test service table
 | 08 | [ALE reply windows](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/08-ale.mp4) | 09:27 | Place an automatic link call, exchange data and check the return windows in both directions. |
 | 09 | [Automatic receipt](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/09-standing.mp4) | 02:37 | Grant automatic receipts on the receiving station and exchange messages in both directions. |
 | 10 | [Emission control](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/10-emcon.mp4) | 02:56 | Apply emission control and check which automatic actions the station can still take. |
+| 11 | [Robust link setup](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/11-rlsu.mp4) | 06:07 | Use the 3G modem to establish the link and test delivery in both directions. |
 | 12 | [Follow-on channels](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/12-follow-on.mp4) | 03:56 | Set up the link on the calling channel and move traffic to the assigned channel. |
 | 13 | [Digital voice](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/13-voice.mp4) | 01:16 | Send a Codec2 700C clip both ways. The audio here is the modem signal at each receiver. |
 | 14 | [Worked services](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/14-scan-services.mp4) | 01:16 | Change the services in Settings, check the new list and restore the original selection. |

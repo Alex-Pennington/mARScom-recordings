@@ -46,7 +46,7 @@ def update():
         assert len(entries)==22 and check(final,n)==n
         lines+=[f'[**Full recording · {clock(n/30)}**]({base}T6-software.mp4) · [Storyboard](T6-storyboard.pdf) · [Chapter player](T6-review.html) · [Test results](test-results.json) · [Playback checks](verified.json) · [SHA-256](SHA256SUMS)','']
         lines+=['Download the full MP4 and `T6-review.html` into the same folder to browse the chapters, shots and modem bursts offline. Open the HTML file in a recent browser. The standalone MP4 also contains chapter markers.','']
-        for f in (final,d/'T6-storyboard.pdf',d/'T6-review.html',d/'verified.json',d/'test-results.json'):checks.append(sha(f)+'  '+f.name)
+        for f in (final,d/'T6-storyboard.pdf',d/'T6-review.html',d/'T6-cover.jpg',d/'verified.json',d/'test-results.json'):checks.append(sha(f)+'  '+f.name)
     else:
         lines+=[f'**{len(entries)} of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).','']
     lines+=['The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.','',

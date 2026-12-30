@@ -1,0 +1,253 @@
+{
+  "chapter": 11,
+  "title": "Robust link setup",
+  "file": "11-rlsu.mp4",
+  "sha256": "48efc2aeace4246bed8721be3442daac18b7f94b2e4e57c31087d73f219b2f9c",
+  "frames": 11015,
+  "seconds": 367.167,
+  "shots": 140,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    6283,
+    6839
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": [
+    {
+      "start_frame": 770,
+      "frames": 75,
+      "receiver": "A",
+      "source_correlation": 0.99914
+    },
+    {
+      "start_frame": 845,
+      "frames": 45,
+      "receiver": "B",
+      "source_correlation": 0.99946
+    },
+    {
+      "start_frame": 1515,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99632
+    },
+    {
+      "start_frame": 1650,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.9966
+    },
+    {
+      "start_frame": 1730,
+      "frames": 60,
+      "receiver": "A",
+      "source_correlation": 0.99653
+    },
+    {
+      "start_frame": 1790,
+      "frames": 60,
+      "receiver": "B",
+      "source_correlation": 0.99689
+    },
+    {
+      "start_frame": 1850,
+      "frames": 295,
+      "receiver": "A",
+      "source_correlation": 0.99784
+    },
+    {
+      "start_frame": 2145,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99774
+    },
+    {
+      "start_frame": 2225,
+      "frames": 295,
+      "receiver": "A",
+      "source_correlation": 0.99799
+    },
+    {
+      "start_frame": 2520,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99677
+    },
+    {
+      "start_frame": 2600,
+      "frames": 100,
+      "receiver": "A",
+      "source_correlation": 0.99769
+    },
+    {
+      "start_frame": 2810,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99803
+    },
+    {
+      "start_frame": 2945,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99769
+    },
+    {
+      "start_frame": 3300,
+      "frames": 135,
+      "receiver": "B",
+      "source_correlation": 0.99773
+    },
+    {
+      "start_frame": 3765,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99787
+    },
+    {
+      "start_frame": 3955,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99775
+    },
+    {
+      "start_frame": 4465,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99775
+    },
+    {
+      "start_frame": 4545,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.9965
+    },
+    {
+      "start_frame": 5300,
+      "frames": 75,
+      "receiver": "B",
+      "source_correlation": 0.99952
+    },
+    {
+      "start_frame": 5375,
+      "frames": 45,
+      "receiver": "A",
+      "source_correlation": 0.99967
+    },
+    {
+      "start_frame": 6690,
+      "frames": 75,
+      "receiver": "B",
+      "source_correlation": 0.9995
+    },
+    {
+      "start_frame": 6765,
+      "frames": 45,
+      "receiver": "A",
+      "source_correlation": 0.99956
+    },
+    {
+      "start_frame": 7435,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99767
+    },
+    {
+      "start_frame": 7570,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99781
+    },
+    {
+      "start_frame": 7650,
+      "frames": 60,
+      "receiver": "B",
+      "source_correlation": 0.99801
+    },
+    {
+      "start_frame": 7710,
+      "frames": 60,
+      "receiver": "A",
+      "source_correlation": 0.99785
+    },
+    {
+      "start_frame": 7770,
+      "frames": 295,
+      "receiver": "B",
+      "source_correlation": 0.99788
+    },
+    {
+      "start_frame": 8065,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99779
+    },
+    {
+      "start_frame": 8145,
+      "frames": 295,
+      "receiver": "B",
+      "source_correlation": 0.99785
+    },
+    {
+      "start_frame": 8440,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99744
+    },
+    {
+      "start_frame": 8520,
+      "frames": 100,
+      "receiver": "B",
+      "source_correlation": 0.99801
+    },
+    {
+      "start_frame": 8620,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99802
+    },
+    {
+      "start_frame": 8865,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99799
+    },
+    {
+      "start_frame": 9220,
+      "frames": 135,
+      "receiver": "A",
+      "source_correlation": 0.99782
+    },
+    {
+      "start_frame": 9630,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99786
+    },
+    {
+      "start_frame": 9875,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99769
+    },
+    {
+      "start_frame": 10385,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99804
+    },
+    {
+      "start_frame": 10465,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99861
+    }
+  ]
+}

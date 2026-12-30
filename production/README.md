@@ -37,14 +37,18 @@ bash production/run.sh preflight:setup roundtrip windows standing:grant emcon ra
 bash production/run.sh voice:speech scan payload tx:status collective:group lqa:quality
 ```
 
-The published edit used two takes of chapter 8. The B-to-A direction came from `ONE_WAY=B bash production/run.sh windows:reply`, followed by the completed A-to-B section of `windows`. A clean two-way run needs only `windows`. For chapter 11 the runner attempts both independent directions even if the first one fails. Chapter 22 uses the final station readback from an earlier LQA run named `lqa`. On a fresh run the editor uses the readback from `quality` if no earlier run is present.
+The published edit used two takes of chapter 8. The B-to-A direction came from `ONE_WAY=B bash production/run.sh windows:reply`, followed by the completed A-to-B section of `windows`. A clean two-way run needs only `windows`. For chapter 11 the runner attempts both independent directions even if the first one fails. The first pair completed the call from B to A. A's return call exceeded the response window. The same A-to-B case ran on a fresh pair using `ONE_WAY=A bash production/run.sh radio:return`. The edit retains both the timeout and the complete retry. In chapter 12 the initial AQC checks run through the controllers before the browser walkthrough starts. The caption “Controller audio / Kiosk reference” identifies the later screen used for context during that opening audio. Chapter 22 uses the final station readback from an earlier LQA run named `lqa`. On a fresh run the editor uses the readback from `quality` if no earlier run is present.
 
 The argument after a colon names a new take directory. Existing takes are never overwritten. The pair lock prevents port reuse on the same lane. Controller checks are sensitive to host load. Inspect each log under `logs/` and each take's `result.json` before editing. Retake any incomplete sections and choose the appropriate names in `scenes.py`. The script exits for a failed take and the batch continues to the next independent case. A repeat may have a different outcome or different screen timing. Review the captions against the fresh evidence. The original pilot and its self-contained capture kit remain unchanged.
 
 ```bash
 PROOF=1 bash production/render.sh {1..22}
 python production/story.py --proof
-bash production/render.sh {1..22}
+bash production/render.sh 1 2 3 4 5 6 7 14 15 16 19 20
+CRF=25 bash production/render.sh 10 13 17 22
+CRF=27 bash production/render.sh 8 18 21
+CRF=28 bash production/render.sh 12
+CRF=29 bash production/render.sh 9 11
 python production/verify.py {1..22}
 python production/story.py
 python production/evidence.py
@@ -54,4 +58,4 @@ python production/review.py
 (cd output/phase-D && sha256sum -c SHA256SUMS)
 ```
 
-The edit lists, full-resolution proof frames, raw browser events, link captures and lossless PCM stay under the working directory's ignored `production/edits` and `production/takes`. The published MP4s, verification files, storyboard and production scripts are the distribution set. The chapter checks decode each movie and measure each audible interval against its source. The full film copies the chapter video streams and encodes the continuous PCM timeline once.
+The edit lists, full-resolution proof frames, raw browser events, link captures and lossless PCM stay under the working directory's ignored `production/edits` and `production/takes`. The published MP4s, verification files, storyboard and production scripts are the distribution set. The chapter checks decode each movie and measure each audible interval against its source. The assembly script joins the video streams and encodes the continuous PCM timeline once. If the total would exceed GitHub’s 100 MiB single-file limit, `bash production/compact.sh` produces a smaller encode of chapter 8 from the original frames. Use `COMPACT=1 python production/assemble.py` in that case. The playback report records whether the master uses this alternative.

@@ -27,6 +27,8 @@ def build():
             original=recorded('windows')
             k=next(j for j,ph in enumerate(original) if 'A calls B' in ph['name'])
             local=recorded('reply')+original[k:]
+        elif i==11 and not take:
+            local=recorded('radio')+recorded('return')
         elif take:
             local=recorded(take)
             if i in (1,3,4,5,6):

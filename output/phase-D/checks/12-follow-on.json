@@ -1,0 +1,331 @@
+{
+  "chapter": 12,
+  "title": "Follow-on channels",
+  "file": "12-follow-on.mp4",
+  "sha256": "959b838269d083916d2c47263ad7bee3771a003277b4b209a282659f252d729f",
+  "frames": 7075,
+  "seconds": 235.833,
+  "shots": 76,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    6399,
+    6099
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": [
+    {
+      "start_frame": 145,
+      "frames": 180,
+      "receiver": "B",
+      "source_correlation": 0.99957
+    },
+    {
+      "start_frame": 325,
+      "frames": 110,
+      "receiver": "A",
+      "source_correlation": 0.99947
+    },
+    {
+      "start_frame": 435,
+      "frames": 110,
+      "receiver": "B",
+      "source_correlation": 0.99954
+    },
+    {
+      "start_frame": 545,
+      "frames": 95,
+      "receiver": "B",
+      "source_correlation": 0.99963
+    },
+    {
+      "start_frame": 640,
+      "frames": 140,
+      "receiver": "B",
+      "source_correlation": 0.99955
+    },
+    {
+      "start_frame": 780,
+      "frames": 70,
+      "receiver": "A",
+      "source_correlation": 0.99958
+    },
+    {
+      "start_frame": 850,
+      "frames": 50,
+      "receiver": "B",
+      "source_correlation": 0.99956
+    },
+    {
+      "start_frame": 900,
+      "frames": 70,
+      "receiver": "B",
+      "source_correlation": 0.99963
+    },
+    {
+      "start_frame": 970,
+      "frames": 145,
+      "receiver": "A",
+      "source_correlation": 0.99959
+    },
+    {
+      "start_frame": 1115,
+      "frames": 70,
+      "receiver": "B",
+      "source_correlation": 0.99955
+    },
+    {
+      "start_frame": 1185,
+      "frames": 115,
+      "receiver": "A",
+      "source_correlation": 0.99965
+    },
+    {
+      "start_frame": 1300,
+      "frames": 145,
+      "receiver": "A",
+      "source_correlation": 0.9996
+    },
+    {
+      "start_frame": 1445,
+      "frames": 70,
+      "receiver": "B",
+      "source_correlation": 0.99955
+    },
+    {
+      "start_frame": 1515,
+      "frames": 50,
+      "receiver": "A",
+      "source_correlation": 0.99966
+    },
+    {
+      "start_frame": 1565,
+      "frames": 120,
+      "receiver": "A",
+      "source_correlation": 0.99963
+    },
+    {
+      "start_frame": 1685,
+      "frames": 50,
+      "receiver": "B",
+      "source_correlation": 0.99945
+    },
+    {
+      "start_frame": 1735,
+      "frames": 120,
+      "receiver": "A",
+      "source_correlation": 0.99963
+    },
+    {
+      "start_frame": 1855,
+      "frames": 50,
+      "receiver": "B",
+      "source_correlation": 0.99963
+    },
+    {
+      "start_frame": 2370,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99871
+    },
+    {
+      "start_frame": 2515,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99875
+    },
+    {
+      "start_frame": 2595,
+      "frames": 60,
+      "receiver": "A",
+      "source_correlation": 0.99869
+    },
+    {
+      "start_frame": 2655,
+      "frames": 60,
+      "receiver": "B",
+      "source_correlation": 0.99745
+    },
+    {
+      "start_frame": 2715,
+      "frames": 280,
+      "receiver": "A",
+      "source_correlation": 0.99862
+    },
+    {
+      "start_frame": 2995,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.9974
+    },
+    {
+      "start_frame": 3075,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99814
+    },
+    {
+      "start_frame": 3415,
+      "frames": 135,
+      "receiver": "B",
+      "source_correlation": 0.99872
+    },
+    {
+      "start_frame": 3550,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99861
+    },
+    {
+      "start_frame": 3695,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99858
+    },
+    {
+      "start_frame": 3775,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.9986
+    },
+    {
+      "start_frame": 3855,
+      "frames": 65,
+      "receiver": "B",
+      "source_correlation": 0.99849
+    },
+    {
+      "start_frame": 3920,
+      "frames": 60,
+      "receiver": "A",
+      "source_correlation": 0.99971
+    },
+    {
+      "start_frame": 3980,
+      "frames": 145,
+      "receiver": "B",
+      "source_correlation": 0.99954
+    },
+    {
+      "start_frame": 4125,
+      "frames": 70,
+      "receiver": "A",
+      "source_correlation": 0.99953
+    },
+    {
+      "start_frame": 4195,
+      "frames": 50,
+      "receiver": "B",
+      "source_correlation": 0.99941
+    },
+    {
+      "start_frame": 4245,
+      "frames": 115,
+      "receiver": "B",
+      "source_correlation": 0.99948
+    },
+    {
+      "start_frame": 4360,
+      "frames": 50,
+      "receiver": "A",
+      "source_correlation": 0.99953
+    },
+    {
+      "start_frame": 4410,
+      "frames": 120,
+      "receiver": "B",
+      "source_correlation": 0.99962
+    },
+    {
+      "start_frame": 4530,
+      "frames": 50,
+      "receiver": "A",
+      "source_correlation": 0.99956
+    },
+    {
+      "start_frame": 5110,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99858
+    },
+    {
+      "start_frame": 5190,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99833
+    },
+    {
+      "start_frame": 5270,
+      "frames": 60,
+      "receiver": "B",
+      "source_correlation": 0.99864
+    },
+    {
+      "start_frame": 5330,
+      "frames": 60,
+      "receiver": "A",
+      "source_correlation": 0.9987
+    },
+    {
+      "start_frame": 5390,
+      "frames": 280,
+      "receiver": "B",
+      "source_correlation": 0.99868
+    },
+    {
+      "start_frame": 5670,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.99867
+    },
+    {
+      "start_frame": 5815,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99868
+    },
+    {
+      "start_frame": 6090,
+      "frames": 135,
+      "receiver": "A",
+      "source_correlation": 0.99864
+    },
+    {
+      "start_frame": 6225,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99887
+    },
+    {
+      "start_frame": 6305,
+      "frames": 80,
+      "receiver": "A",
+      "source_correlation": 0.998
+    },
+    {
+      "start_frame": 6450,
+      "frames": 80,
+      "receiver": "B",
+      "source_correlation": 0.99876
+    },
+    {
+      "start_frame": 6530,
+      "frames": 65,
+      "receiver": "A",
+      "source_correlation": 0.99731
+    },
+    {
+      "start_frame": 6595,
+      "frames": 60,
+      "receiver": "B",
+      "source_correlation": 0.99938
+    }
+  ]
+}

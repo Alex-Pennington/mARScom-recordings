@@ -55,7 +55,11 @@ def title_for(keys,scr,question):
 
 def make(i,part=None):
     if i==8 and not part and get(P/'takes'/TAKES[i]/'result.json')['result']!='pass':
-        return combine_windows()
+        return combine(8,('reply','windows'))
+    if i==11 and not part and get(P/'takes'/TAKES[i]/'result.json')['result']!='pass':
+        retry=P/'takes/return/result.json'
+        if retry.exists() and get(retry)['result']=='pass':
+            return combine(11,('radio','return'))
 
     slug,title,desc=ROWS[i-1]
     target=P/'edits'/(fname(i) if not part else 'direction-'+part);target.mkdir(parents=True,exist_ok=True)
@@ -77,7 +81,13 @@ def make(i,part=None):
     if t:
         report=get(take/'result.json')
         status=report['result']
-        if i==21 and status=='fail':
+        if i==11 and status=='fail':
+            fails=[step for ph in report['phases'] for step in ph['steps'] if step['result']=='fail']
+            assert len(fails)==1 and 'RLSU channel or response window elapsed' in str(fails[0]['evidence'])
+            assert report['phases'][0]['result']=='pass' and get(take/'arq-rlsu-b/leg-arq.json')['ok']
+            assert len([ph for ph in report['phases'] if 'ALE answers off' in ph['name'] and ph['result']=='pass'])==2
+            status='B called A successfully, A’s call to B timed out'
+        elif i==21 and status=='fail':
             steps=report['phases'][0]['steps']
             failed=[s for s in steps if s['result']=='fail']
             assert not report.get('error') and len(failed)==1 and 'nothing to end' in str(failed[0]['evidence'])
@@ -163,7 +173,8 @@ def make(i,part=None):
     elif t:
         if i!=22:
             intro()
-            if part:shots[0]['desc']='Station '+('B calls station A.' if part=='reply' else 'A calls station B.')+' The test checks a lost link, a local transmission and recovery from a dropped data frame.'
+            if part=='return':shots[0]['desc']='Retry on a fresh pair. Station A calls B, then sends a message and waits for its receipt.'
+            if i==8 and part:shots[0]['desc']='Station '+('B calls station A.' if part=='reply' else 'A calls station B.')+' The test checks a lost link, a local transmission and recovery from a dropped data frame.'
         if i==22:
             cards()
             assert all(p['result']=='pass' for p in report['phases'] if p['name'].startswith(('ALE answers off','Settings show ALE','EMCON released')))
@@ -304,9 +315,21 @@ def make(i,part=None):
           ('Receipt','The return receipt reached station B and showed delivered.'),
           ('Reply timing','The controller logged unexpected data ACK timeouts in both directions.')],'agent_walk.py    /    run_arq_case    ·    B calls A    /    Timing check failed',11)
         shots[-1]['results']=['PASS','PASS','TIMEOUT']
-    if i==11 and status=='pass':
+    if i==11 and status!='pass':
+        card('ROBUST LINK SETUP','First pair of 3G calls',[
+          ('B calls A','Both controllers linked in time. The message and its receipt reached their destinations.'),
+          ('A calls B','The response window expired before the station could send its message.'),
+          ('Station settings','The test read back automatic ALE answers off on both stations.')],'agent_walk.py    /    run_arq_case    ·    RLSU and ARQ',11)
+        shots[-1]['results']=['PASS','TIMEOUT','PASS']
+    elif i==11 and part=='return':
+        assert get(take/'arq-rlsu-a/leg-arq.json')['ok']
+        card('ROBUST LINK SETUP','Station A retries',[
+          ('A calls B','The new pair established the 3G link within the reply window.'),
+          ('Message and receipt','The message reached station B. Its receipt arrived at station A.'),
+          ('Release','Both controllers cleared the link and the test confirmed ALE answers were off.')],'agent_walk.py    /    run_arq_case    ·    A calls B    /    Retry',10)
+    elif i==11 and status=='pass':
         labels=[s['label'] for ph in report['phases'] for s in ph['steps'] if s['result']=='pass']
-        for phrase in ('establish the link using RLSU within','message and receipt both reach delivered','both RLSU links are down'):
+        for phrase in ('establish the link using RLSU within','message and receipt both reach delivered',"both controllers' links clear"):
             assert sum(phrase in s for s in labels)==2
         card('ROBUST LINK SETUP','Two 3G links',[
           ('Response window','The controllers established both links within the required reply window.'),
@@ -379,19 +402,19 @@ ENDING={7:'The original senders can now match both messages to their returned st
 16:'The receiver log records the result for each numeric payload mode in the test table.',
 18:'The controller records the responses to the group call, AnyCall and AllCall.',
 21:'The test compares channel rankings with the channel selected for the next call.'}
-def combine_windows():
-    target=P/'edits'/fname(8)
+def combine(i,parts):
+    target=P/'edits'/fname(i)
     target.mkdir(exist_ok=True,parents=True)
     combined=None
     with wave.open(str(target/'link.wav'),'wb') as out:
         out.setparams((2,2,HZ,0,'NONE',''))
-        for part in ('reply','windows'):
-            make(8,part)
+        for part in parts:
+            make(i,part)
             source=P/'edits'/('direction-'+part)
             info=get(source/'edit.json')
-            assert info['result']=='pass' or (part=='reply' and info['shots'][-1].get('results',[])[-1:] == ['TIMEOUT'])
+            assert info['result']=='pass' or (part in ('reply','radio') and 'TIMEOUT' in info['shots'][-1].get('results',[]))
             if combined is None:combined=dict(info,take=None,frames=0,shots=[],channels={k:{'bursts':[]} for k in 'AB'})
-            if info['result']!='pass':combined['result']='delivery passed, B calls A timing failed'
+            if info['result']!='pass':combined['result']='delivery passed, B calls A timing failed' if i==8 else 'A’s first call timed out. Both directions delivered messages and receipts after a retry'
             for k in 'AB':combined['channels'][k]['bursts'].extend(info['channels'][k]['bursts'])
             for shot in info['shots']:
                 shot['num']=len(combined['shots'])+1

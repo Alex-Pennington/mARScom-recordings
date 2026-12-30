@@ -304,6 +304,22 @@ def make(i,part=None):
           ('Receipt','The return receipt reached station B and showed delivered.'),
           ('Reply timing','The controller logged unexpected data ACK timeouts in both directions.')],'agent_walk.py    /    run_arq_case    ·    B calls A    /    Timing check failed',11)
         shots[-1]['results']=['PASS','PASS','TIMEOUT']
+    if i==12 and status=='pass':
+        labels=[s['label'] for ph in report['phases'] for s in ph['steps'] if s['result']=='pass']
+        for phrase in ('both links move to QAF1','every burst on QAF1','neither holds a link or a claim'):
+            assert sum(phrase in s for s in labels)==2
+        card('FOLLOW-ON CHANNELS','From QAF2 to QAF1',[
+          ('Call setup','Both stations started on QAF2 and moved to QAF1 in each direction.'),
+          ('Traffic','Every message and receipt burst used QAF1, whichever station called.'),
+          ('Release','Neither station kept a link or claim after the caller released it.')],'agent_walk.py    /    AQC stand    ·    Both directions',10)
+    if i==9 and status=='pass':
+        labels=[s['label'] for ph in report['phases'] for s in ph['steps'] if s['result']=='pass']
+        for phrase in ('the QSL went out as','machine mode and auto-QSL grants off, read back'):
+            assert sum(phrase in s for s in labels)==2
+        card('AUTOMATIC RECEIPTS','Two automatic replies',[
+          ('A sends to B','Station B keyed its receipt under its automatic acknowledgment grant.'),
+          ('B sends to A','Station A returned its own automatic receipt.'),
+          ('Final settings','Both stations confirmed that machine mode and automatic receipt grants were off.')],'agent_walk.py    /    run_standing_step_case',10)
     if i==18 and status!='pass':
         card('COLLECTIVE CALLS','Three calls from station B',[
           ('Group call','The caller reported no response in the assigned time slot.'),

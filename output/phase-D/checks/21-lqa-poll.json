@@ -1,0 +1,103 @@
+{
+  "chapter": 21,
+  "title": "Link quality polling",
+  "file": "21-lqa-poll.mp4",
+  "sha256": "c1244f60cdc7a9a2607727a7d9de789d032e74a3e222cf6330bb51db71c965f9",
+  "frames": 5560,
+  "seconds": 185.333,
+  "shots": 61,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    5957,
+    6422
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": [
+    {
+      "start_frame": 1185,
+      "frames": 215,
+      "receiver": "B",
+      "source_correlation": 0.98116
+    },
+    {
+      "start_frame": 1400,
+      "frames": 145,
+      "receiver": "A",
+      "source_correlation": 0.98029
+    },
+    {
+      "start_frame": 1545,
+      "frames": 145,
+      "receiver": "B",
+      "source_correlation": 0.97989
+    },
+    {
+      "start_frame": 2220,
+      "frames": 215,
+      "receiver": "A",
+      "source_correlation": 0.99959
+    },
+    {
+      "start_frame": 2435,
+      "frames": 145,
+      "receiver": "B",
+      "source_correlation": 0.99943
+    },
+    {
+      "start_frame": 2580,
+      "frames": 145,
+      "receiver": "A",
+      "source_correlation": 0.99955
+    },
+    {
+      "start_frame": 3255,
+      "frames": 215,
+      "receiver": "A",
+      "source_correlation": 0.98121
+    },
+    {
+      "start_frame": 3470,
+      "frames": 145,
+      "receiver": "B",
+      "source_correlation": 0.98009
+    },
+    {
+      "start_frame": 3615,
+      "frames": 145,
+      "receiver": "A",
+      "source_correlation": 0.98014
+    },
+    {
+      "start_frame": 4235,
+      "frames": 215,
+      "receiver": "A",
+      "source_correlation": 0.9996
+    },
+    {
+      "start_frame": 4450,
+      "frames": 145,
+      "receiver": "B",
+      "source_correlation": 0.99954
+    },
+    {
+      "start_frame": 4595,
+      "frames": 145,
+      "receiver": "A",
+      "source_correlation": 0.99953
+    },
+    {
+      "start_frame": 4740,
+      "frames": 130,
+      "receiver": "B",
+      "source_correlation": 0.9995
+    }
+  ]
+}

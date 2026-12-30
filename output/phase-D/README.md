@@ -1,6 +1,6 @@
 # T6 · Software-only sequence
 
-**17 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
+**18 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
 
 The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.
 
@@ -11,6 +11,7 @@ The software stand uses simulated radios, local processes and test service table
 ## Checks that did not pass
 
 - **08 · ALE reply windows** — Delivery passed, B calls A timing failed.
+- **21 · Link quality polling** — Polls and channel selection passed, manual link release failed.
 
 ## Recordings
 
@@ -32,4 +33,5 @@ The software stand uses simulated radios, local processes and test service table
 | 17 | [Transmit status](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/17-tx-read.mp4) | 00:20 | Read the radio status while the simulated station is in receive mode. |
 | 19 | [Controller authority](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/19-key-order.mp4) | 00:20 | Check which requests the keying service accepts from a station controller. |
 | 20 | [Transmit interlocks](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/20-air-steps.mp4) | 00:20 | Run the bench, push-to-talk and first transmission checks on a simulated station. |
+| 21 | [Link quality polling](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/21-lqa-poll.mp4) | 03:05 | Compare channel quality, add noise and check the channel selected for a call. |
 | 22 | [Link quality by service](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/22-lqa-service.mp4) | 00:29 | Check that a station heard on one service is scored under that service alone. |

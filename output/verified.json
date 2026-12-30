@@ -1,0 +1,37 @@
+{
+  "duration": 58.9,
+  "frames": 1767,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "sample_rate": 48000,
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "muxed_gain_db": -9,
+  "transmissions": [
+    {
+      "source": "A",
+      "receive": "B",
+      "channel": "right",
+      "first_s": 20.442,
+      "last_s": 27.768,
+      "correlation": 0.99999
+    },
+    {
+      "source": "B",
+      "receive": "A",
+      "channel": "left",
+      "first_s": 48.542,
+      "last_s": 51.668,
+      "correlation": 0.99971
+    }
+  ],
+  "hashes": {
+    "T1-preview.mp4": "b1883fc3965fb9caa61e6f2caf8ad83f79f1413ca7e53d43dd1ba3e6956c7cc3",
+    "T1-link.wav": "422db35cc297334c4babd9c3f46f9eea101edfabfa02951397639e9793a36a68",
+    "T1-storyboard.pdf": "3e27750af504763a67ecea5a746e514590651950a2b6f374d1b0bb273d6e3ff6"
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "fps": 30,
+  "frames": 1767,
+  "shots": [
+    {
+      "num": 1,
+      "frames": 96,
+      "first": 0,
+      "tag": "START",
+      "title": "Message and receipt",
+      "side": "AB",
+      "desc": "Two software stations exchange a message and a receipt over simulated air.",
+      "keys": [],
+      "files": {
+        "A": "A/1798630937660.png",
+        "B": "B/p00002.jpg"
+      },
+      "ms": 1798630937660,
+      "tx": null
+    },
+    {
+      "num": 2,
+      "frames": 66,
+      "first": 96,
+      "tag": "COMPOSE",
+      "title": "Open a new message",
+      "side": "A",
+      "desc": "F2 opens the message form with the cursor in the To field.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630937761,
+          "action": "key",
+          "value": "F2"
+        }
+      ],
+      "files": {
+        "A": "A/1798630938000.png",
+        "B": "B/p00002.jpg"
+      },
+      "ms": 1798630938000,
+      "tx": null
+    },
+    {
+      "num": 3,
+      "frames": 60,
+      "first": 162,
+      "tag": "COMPOSE",
+      "title": "Address the message",
+      "side": "A",
+      "desc": "Station A enters the call sign for Station B.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630938074,
+          "action": "type",
+          "value": "QQ9BBB2"
+        }
+      ],
+      "files": {
+        "A": "A/1798630938283.png",
+        "B": "B/p00003.jpg"
+      },
+      "ms": 1798630938283,
+      "tx": null
+    },
+    {
+      "num": 4,
+      "frames": 78,
+      "first": 222,
+      "tag": "COMPOSE",
+      "title": "Enter the subject",
+      "side": "A",
+      "desc": "Tab moves to Subject. The test gives this exchange its own number.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630938353,
+          "action": "key",
+          "value": "Tab"
+        },
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630938448,
+          "action": "type",
+          "value": "ROUND TRIP 37434 LEG1"
+        }
+      ],
+      "files": {
+        "A": "A/1798630938745.png",
+        "B": "B/p00003.jpg"
+      },
+      "ms": 1798630938745,
+      "tx": null
+    },
+    {
+      "num": 5,
+      "frames": 69,
+      "first": 300,
+      "tag": "COMPOSE",
+      "title": "Add the message text",
+      "side": "A",
+      "desc": "The message body is just two words, ROUND TRIP.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630938820,
+          "action": "key",
+          "value": "Tab"
+        },
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630938989,
+          "action": "type",
+          "value": "ROUND TRIP"
+        }
+      ],
+      "files": {
+        "A": "A/1798630939316.png",
+        "B": "B/p00004.jpg"
+      },
+      "ms": 1798630939316,
+      "tx": null
+    },
+    {
+      "num": 6,
+      "frames": 108,
+      "first": 369,
+      "tag": "SEND",
+      "title": "Check the send prompt",
+      "side": "A",
+      "desc": "The prompt names the recipient and channel. Nothing goes on air until confirmation.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630939390,
+          "action": "key",
+          "value": "Ctrl+Enter"
+        }
+      ],
+      "files": {
+        "A": "A/1798630940556.png",
+        "B": "B/p00005.jpg"
+      },
+      "ms": 1798630940556,
+      "tx": null
+    },
+    {
+      "num": 7,
+      "frames": 60,
+      "first": 477,
+      "tag": "SEND",
+      "title": "Confirm the send",
+      "side": "A",
+      "desc": "The operator approves message QQ9AAA1-1. The help line confirms it is queued.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630940665,
+          "action": "key",
+          "value": "y"
+        }
+      ],
+      "files": {
+        "A": "A/1798630940787.png",
+        "B": "B/p00005.jpg"
+      },
+      "ms": 1798630940787,
+      "tx": null
+    },
+    {
+      "num": 8,
+      "frames": 60,
+      "first": 537,
+      "tag": "SEND",
+      "title": "Follow the outbox",
+      "side": "A",
+      "desc": "F5 opens the outgoing queue. The message is waiting for transmission.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630940837,
+          "action": "key",
+          "value": "F5"
+        }
+      ],
+      "files": {
+        "A": "A/p00058.jpg",
+        "B": "B/p00007.jpg"
+      },
+      "ms": 1798630942469.6,
+      "tx": null
+    },
+    {
+      "num": 9,
+      "frames": 252,
+      "first": 597,
+      "tag": "MESSAGE",
+      "title": "Message on the link",
+      "side": "AB",
+      "desc": "Station B hears the 110A modem burst on the right audio channel.",
+      "keys": [],
+      "files": {
+        "A": "A/p00063.jpg",
+        "B": "B/p00011.jpg"
+      },
+      "ms": 1798630942619.6,
+      "tx": "A"
+    },
+    {
+      "num": 10,
+      "frames": 72,
+      "first": 849,
+      "tag": "RECEIVE",
+      "title": "Find the new message",
+      "side": "B",
+      "desc": "F3 opens the inbox. Home selects the first row from Station A.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630951144,
+          "action": "key",
+          "value": "F3"
+        },
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630951374,
+          "action": "key",
+          "value": "Home"
+        }
+      ],
+      "files": {
+        "A": "A/p00070.jpg",
+        "B": "B/1798630951513.png"
+      },
+      "ms": 1798630951513,
+      "tx": null
+    },
+    {
+      "num": 11,
+      "frames": 81,
+      "first": 921,
+      "tag": "RECEIVE",
+      "title": "Read the received text",
+      "side": "B",
+      "desc": "The subject and message body match the text Station A sent.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630951566,
+          "action": "key",
+          "value": "Enter"
+        }
+      ],
+      "files": {
+        "A": "A/p00070.jpg",
+        "B": "B/1798630951646.png"
+      },
+      "ms": 1798630951646,
+      "tx": null
+    },
+    {
+      "num": 12,
+      "frames": 60,
+      "first": 1002,
+      "tag": "INSPECT",
+      "title": "Check the decoded view",
+      "side": "B",
+      "desc": "The message was sent in the clear, so this tab has no additional text to show.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630951696,
+          "action": "key",
+          "value": "ArrowRight"
+        }
+      ],
+      "files": {
+        "A": "A/p00070.jpg",
+        "B": "B/1798630951733.png"
+      },
+      "ms": 1798630951733,
+      "tx": null
+    },
+    {
+      "num": 13,
+      "frames": 60,
+      "first": 1062,
+      "tag": "INSPECT",
+      "title": "Read the event log",
+      "side": "B",
+      "desc": "The event records a routine message from QQ9AAA1.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630951777,
+          "action": "key",
+          "value": "ArrowRight"
+        }
+      ],
+      "files": {
+        "A": "A/p00070.jpg",
+        "B": "B/1798630951832.png"
+      },
+      "ms": 1798630951832,
+      "tx": null
+    },
+    {
+      "num": 14,
+      "frames": 90,
+      "first": 1122,
+      "tag": "INSPECT",
+      "title": "Inspect reception details",
+      "side": "B",
+      "desc": "The station reports 600 bps, short interleaving and a passing checksum.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630951897,
+          "action": "key",
+          "value": "ArrowRight"
+        }
+      ],
+      "files": {
+        "A": "A/p00071.jpg",
+        "B": "B/1798630952026.png"
+      },
+      "ms": 1798630952026,
+      "tx": null
+    },
+    {
+      "num": 15,
+      "frames": 108,
+      "first": 1212,
+      "tag": "RECEIPT",
+      "title": "Request a station receipt",
+      "side": "B",
+      "desc": "Uppercase K asks the station to acknowledge the message and send a receipt back.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630952106,
+          "action": "key",
+          "value": "K"
+        }
+      ],
+      "files": {
+        "A": "A/p00077.jpg",
+        "B": "B/1798630958058.png"
+      },
+      "ms": 1798630958058,
+      "tx": null
+    },
+    {
+      "num": 16,
+      "frames": 60,
+      "first": 1320,
+      "tag": "RECEIPT",
+      "title": "Confirm the receipt",
+      "side": "B",
+      "desc": "Station B queues its receipt for the original sender.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630958122,
+          "action": "key",
+          "value": "y"
+        }
+      ],
+      "files": {
+        "A": "A/p00077.jpg",
+        "B": "B/1798630958257.png"
+      },
+      "ms": 1798630958257,
+      "tx": null
+    },
+    {
+      "num": 17,
+      "frames": 60,
+      "first": 1380,
+      "tag": "RECEIPT",
+      "title": "Follow the return queue",
+      "side": "B",
+      "desc": "The receipt has its own outbox entry, QQ9BBB2-1.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "B",
+          "ms": 1798630958324,
+          "action": "key",
+          "value": "F5"
+        }
+      ],
+      "files": {
+        "A": "A/p00079.jpg",
+        "B": "B/p00050.jpg"
+      },
+      "ms": 1798630960193.3,
+      "tx": null
+    },
+    {
+      "num": 18,
+      "frames": 129,
+      "first": 1440,
+      "tag": "RETURN",
+      "title": "Receipt on the link",
+      "side": "AB",
+      "desc": "Station A hears the shorter reply on the left audio channel.",
+      "keys": [],
+      "files": {
+        "A": "A/p00081.jpg",
+        "B": "B/p00055.jpg"
+      },
+      "ms": 1798630960373.3,
+      "tx": "B"
+    },
+    {
+      "num": 19,
+      "frames": 72,
+      "first": 1569,
+      "tag": "VERIFY",
+      "title": "Check the original outbox",
+      "side": "A",
+      "desc": "The original message now shows a station receipt from QQ9BBB2.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630965508,
+          "action": "key",
+          "value": "Home"
+        }
+      ],
+      "files": {
+        "A": "A/1798630965563.png",
+        "B": "B/p00061.jpg"
+      },
+      "ms": 1798630965563,
+      "tx": null
+    },
+    {
+      "num": 20,
+      "frames": 126,
+      "first": 1641,
+      "tag": "VERIFY",
+      "title": "Receipt confirmed",
+      "side": "A",
+      "desc": "The Arrived? panel links receipt QQ9BBB2-1 to message QQ9AAA1-1.",
+      "keys": [
+        {
+          "kind": "action",
+          "side": "A",
+          "ms": 1798630965606,
+          "action": "key",
+          "value": "Enter"
+        }
+      ],
+      "files": {
+        "A": "A/p00091.jpg",
+        "B": "B/p00062.jpg"
+      },
+      "ms": 1798630965849.0,
+      "tx": null
+    }
+  ],
+  "channels": {
+    "A": {
+      "start": 1798630928.2433019,
+      "packets": 7276,
+      "peak": 16422,
+      "bursts": [
+        [
+          1798630960.9033,
+          1798630964.0433
+        ],
+        [
+          1798630972.4833,
+          1798630979.8233
+        ]
+      ]
+    },
+    "B": {
+      "start": 1798630928.259565,
+      "packets": 7274,
+      "peak": 16422,
+      "bursts": [
+        [
+          1798630943.1496,
+          1798630950.4896
+        ],
+        [
+          1798630989.6096,
+          1798630992.7496
+        ]
+      ]
+    }
+  }
+}

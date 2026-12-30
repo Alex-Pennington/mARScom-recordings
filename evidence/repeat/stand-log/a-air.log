@@ -1,0 +1,4 @@
+{"event": "rtp-send-start", "group": "239.192.85.42", "iface": null, "ok": true, "port": 5142, "ssrc": 4114560876, "time": "none", "ttl": 0, "utc": 1798631021.198}
+{"event": "rt-air-burst", "file": "1798631038516875053-9234000.wav", "noise": 0, "played": 1, "samples": 371040, "seconds": 7.73, "utc": 1798631038.524}
+{"event": "rt-air-burst", "file": "1798631085210098063-9234000.wav", "noise": 0, "played": 2, "samples": 169440, "seconds": 3.53, "utc": 1798631085.216}
+{"event": "rtp-send-end", "lost_frames": 0, "packets": 7560, "send_errors": 0, "utc": 1798631096.793, "xruns": 0}

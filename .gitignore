@@ -1,0 +1,13 @@
+/build/
+/deps/
+/index/
+/inputs/
+/logs/
+/release/
+/scratch/
+/takes/
+/venv/
+/rebuilt/
+/next-output/
+node_modules/
+__pycache__/

@@ -1,0 +1,45 @@
+Frames 392 snapshots 42 start 1798630937.66
+ 0   0.00 A MAIN         None       F2              
+ 1   0.34 A MSG-COMPOSE  None       QQ9BBB2         
+ 2   0.62 A MSG-COMPOSE  None       Tab             
+ 3   0.72 A MSG-COMPOSE  None       ROUND TRIP 37434 LEG1 
+ 4   1.08 A MSG-COMPOSE  None       Tab             
+ 5   1.26 A MSG-COMPOSE  None       ROUND TRIP      
+ 6   1.66 A MSG-COMPOSE  None       Ctrl+Enter      
+ 7   2.90 A MSG-COMPOSE  None       y               send "ROUND TRIP 37434 LEG1" to QQ9BBB2N
+ 8   3.13 A MSG-COMPOSE  None       F5              
+ 9  13.41 B MAIN         None       F3              
+10  13.67 B MSG-INBOX    None       Home            
+11  13.85 B MSG-INBOX    None       Enter           
+12  13.99 B MSG-VIEW     TEXT       ArrowRight      
+13  14.07 B MSG-VIEW     DECODED    ArrowRight      
+14  14.17 B MSG-VIEW     EVENTS     ArrowRight      
+15  14.37 B MSG-VIEW     PROPS      K               
+16  20.40 B MSG-VIEW     PROPS      y               Got it, and send the receipt: QQ9AAA1-1 
+17  20.60 B MSG-VIEW     PROPS      F5              
+18  27.81 A MSG-OUTBOX   None       Home            
+19  27.90 A MSG-OUTBOX   None       Enter           
+20  28.14 B MSG-OUTBOX   None       F2              
+21  28.42 B MSG-COMPOSE  None       QQ9AAA1         
+22  28.76 B MSG-COMPOSE  None       Tab             
+23  29.04 B MSG-COMPOSE  None       ROUND TRIP 37434 LEG2 
+24  29.72 B MSG-COMPOSE  None       Tab             
+25  29.91 B MSG-COMPOSE  None       ROUND TRIP      
+26  30.21 B MSG-COMPOSE  None       Ctrl+Enter      
+27  32.48 B MSG-COMPOSE  None       y               send "ROUND TRIP 37434 LEG2" to QQ9AAA1N
+28  32.65 B MSG-COMPOSE  None       F5              
+29  42.71 A MSG-VIEW     TEXT       F3              
+30  43.35 A MSG-INBOX    None       Home            
+31  43.48 A MSG-INBOX    None       Enter           
+32  43.70 A MSG-VIEW     TEXT       ArrowRight      
+33  43.81 A MSG-VIEW     DECODED    ArrowRight      
+34  43.92 A MSG-VIEW     EVENTS     ArrowRight      
+35  44.05 A MSG-VIEW     PROPS      K               
+36  49.61 A MSG-VIEW     PROPS      y               Got it, and send the receipt: QQ9BBB2-2 
+37  49.78 A MSG-VIEW     PROPS      F5              
+38  56.79 B MSG-OUTBOX   None       Home            
+39  57.01 B MSG-OUTBOX   None       Enter           
+40  57.35 A MSG-OUTBOX   None                       
+41  57.50 B MSG-VIEW     TEXT                       
+A 7276 packets, peak 16422 bursts [(np.float64(23.243), np.float64(26.383)), (np.float64(34.823), np.float64(42.163))]
+B 7274 packets, peak 16422 bursts [(np.float64(5.49), np.float64(12.83)), (np.float64(51.95), np.float64(55.09))]

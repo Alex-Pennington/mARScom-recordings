@@ -203,16 +203,16 @@ dialog input[type=text], dialog textarea { width: 100%; padding: 10px; backgroun
   #modes button { font-size: .89rem }
   footer div { flex-wrap: wrap }
 }
-.embed .wrap { width: min(97%, 1310px) }
+.embed .wrap { width: min(97%, 1200px) }
 .embed .mast { min-height: 60px; margin-bottom: 14px }
 .embed footer { display: none }
 .embed .details { margin-top: 1rem; margin-bottom: .55rem }
 .embed #description { min-height: 0 }
 @media(max-width: 879px) {
-  .embed .wrap { width: min(96%, 720px) }
+  .embed .wrap { width: min(96%, 640px) }
   .embed main { height: calc(100dvh - 84px) }
   .embed .layout { height: 100%; gap: 8px }
-  .embed aside { flex: 1; min-height: 215px }
+  .embed aside { flex: 1; min-height: 160px }
   .embed .details { margin: 12px 0 4px; display: grid }
   .embed #description, .embed #position { display:none }
   .embed h2 { font-size: 1.1rem; margin: 0 }
@@ -220,4 +220,17 @@ dialog input[type=text], dialog textarea { width: 100%; padding: 10px; backgroun
 @media(max-width: 620px) {
   .embed #transmit { font-size: .76rem; gap: .35rem; padding-inline: 6px }
   .embed #transmit svg { display:none }
+}
+
+#poster h1 { max-width: 68%; text-wrap: balance }
+.embed #description { font-size: .94rem }
+.embed .chapter-info h2 { font-size: 1.35rem }
+@media(max-width: 879px) {
+  .embed .chapter-info h2 { font-size: 1.1rem }
+  .embed .details { margin-block: 4px }
+  .embed .mast { min-height: 54px; margin-bottom: 10px }
+  .embed main { height: calc(100dvh - 72px) }
+}
+@media(max-width: 620px) {
+  .embed .chapter-info h2 { font-size: .98rem }
 }

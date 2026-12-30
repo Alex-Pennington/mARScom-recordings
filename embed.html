@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; frame-src https://alex-pennington.github.io/mARScom-recordings/;">
+  <title>Embed preview · mARScom recordings</title>
+  <link rel="icon" href="player/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="player/example.css">
+</head>
+<body>
+  <main>
+    <h1>Player embed</h1>
+    <a href="https://github.com/Alex-Pennington/mARScom-recordings/blob/main/EMBED.md">Integration guide</a>
+    <fieldset>
+      <legend>Preview width</legend>
+      <label><input type="radio" name="width" checked> Full width</label>
+      <label><input type="radio" id="tablet" name="width"> Tablet</label>
+      <label><input type="radio" id="phone" name="width"> Phone</label>
+    </fieldset>
+    <iframe class="marscom-player"
+      src="https://alex-pennington.github.io/mARScom-recordings/?embed=1&amp;chapter=11"
+      title="mARScom T6 software test" width="100%" height="760"
+      loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen>
+    </iframe>
+  </main>
+</body>
+</html>

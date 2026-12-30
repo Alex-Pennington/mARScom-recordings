@@ -116,7 +116,7 @@ function sync() {
   byId('transmit').disabled = n >= audio[audio.length - 1].start;
   seek.value = now();
   byId('fill').style.width = (100 * now() / duration) + '%';
-  byId('elapsed').textContent = clock(now());
+  byId('elapsed').textContent = clock(waitingAt === null ? now() : Math.round(waitingAt));
   seek.setAttribute('aria-valuetext', clock(now()) + ' · ' + chapters[i].name);
   markCue();
 }
@@ -187,6 +187,7 @@ function go(seconds, autoplay) {
 }
 
 function toggle() {
+  if (document.activeElement === byId('watch')) player.focus({preventScroll: true});
   if (!video.paused) video.pause();
   else if (!video.hasAttribute('src') || video.error || video.ended) go(video.ended ? 0 : now(), true);
   else play();

@@ -141,6 +141,7 @@ async function single(c,t){
       font(s,700,mono)
       let w=Math.max(65,Math.ceil(g.measureText(key).width+34))
       if(w>342){
+        if(u){u=0;v+=h+15}
         const lines=key.match(/.{1,19}/gu)||[]
         for(const a of lines.slice(0,3)){
           txt(a,x,526+v,26,light,700,mono);v+=38

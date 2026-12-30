@@ -158,7 +158,8 @@ def run():
                 if f[4]==0xBD and not self.mute:os.write(self.master,bytes([0xff]))
                 else:super()._handle(f)
         rt.FakeFT897=ReceiveRadio
-    st=Live(core,modem,str(W/'dist'),aqc=label=='collective',lqa=label in ('preflight','roundtrip','ale','lqa','scan','service','collective'),arq_audio=label in ('windows','standing','emcon'))
+    st=Live(core,modem,str(W/'dist'),aqc=label=='collective',lqa=label in ('preflight','roundtrip','ale','lqa','scan','service','collective'),arq_audio=label in ('windows','standing','emcon','radio'),rlsu_modems=modem if label=='radio' else None)
+    if label=='radio':st.check_gain=False
     try:
         if label=='collective':
             for x in st.st:x.aqc=False
@@ -181,6 +182,16 @@ def run():
         elif label=='ale':aw.run_ale_case(summary,rundir,st,env,str(O/'walk'),say)
         elif label=='windows':
             for rev in ((False,) if os.getenv('ONE_WAY')=='B' else (True,) if os.getenv('ONE_WAY')=='A' else (False,True)):aw.run_arq_case(summary,rundir,st,env,say,reply_windows=True,reverse=rev)
+        elif label=='radio':
+            # Attempt both independent directions even when one times out.
+            import types,rlsu_leg
+            env['GALE_T1_RLSU']='1'
+            for rev in (False,True):
+                aw.run_arq_case(summary,rundir,st,env,say,reply_windows=True,reverse=rev)
+            for x in st.st:
+                io=types.SimpleNamespace(api=lambda req,x=x:rt.api_call(x.s['api'],req))
+                ok,said=rlsu_leg.ale_off_verify(io)
+                check('Station '+x.k.upper()+' ALE answers off',ok,said)
         elif label=='standing':aw.run_standing_step_case(summary,rundir,st,env,say)
         elif label=='emcon':aw.run_emcon_step_case(summary,rundir,st,env,say)
         elif label=='lqa':

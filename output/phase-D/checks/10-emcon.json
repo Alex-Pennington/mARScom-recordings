@@ -1,0 +1,24 @@
+{
+  "chapter": 10,
+  "title": "Emission control",
+  "file": "10-emcon.mp4",
+  "sha256": "4a9ee0bb3b4f5b347ad5c4962d0066e1538eb756030e90069fa90742a11ac42a",
+  "frames": 5285,
+  "seconds": 176.167,
+  "shots": 79,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

@@ -1,6 +1,6 @@
 # T6 · Software-only sequence
 
-**22 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
+**22 of 22 chapters available** · The single-file recording is in assembly. [Storyboard](T6-storyboard.pdf) · [Test results](test-results.json) · [SHA-256](SHA256SUMS) The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
 
 The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.
 

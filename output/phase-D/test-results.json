@@ -1,0 +1,1685 @@
+{
+  "suite": "mARScom candidate 9",
+  "scope": "Local software counterparts of choice 6",
+  "chapters": [
+    {
+      "chapter": 1,
+      "name": "Pre-key checks",
+      "choice6": "prekey",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "a API and service tables",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "a API and service tables",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "b API and service tables",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "b API and service tables",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "name": "Scanner cleanup",
+      "choice6": "scan-cleanup",
+      "result": "fixture",
+      "offline": [
+        {
+          "script": "tests/test_scan_services_leg.py",
+          "case": "all",
+          "tests": 30,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "name": "Prepare station A",
+      "choice6": "fresh-gangleri",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "a identity and service address",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "a identity and service address",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "a live modem and incoming RTP",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "a live modem and incoming RTP",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "offline": [
+        {
+          "script": "tests/test_fresh_station.py",
+          "case": "StationRun",
+          "tests": 23,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "name": "Prepare station B",
+      "choice6": "fresh-har",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "b identity and service address",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "b identity and service address",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "b live modem and incoming RTP",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "b live modem and incoming RTP",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "name": "Paired readiness",
+      "choice6": "t2-both",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "a identity and service address",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "a identity and service address",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "a live modem and incoming RTP",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "a live modem and incoming RTP",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "b identity and service address",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "b identity and service address",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "b live modem and incoming RTP",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "b live modem and incoming RTP",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "name": "Radio front end",
+      "choice6": "frontend",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "T1 radio front end read, set by BC and read again (choice 6's front-end step)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "gale-rx set the front end at its start",
+              "result": "pass"
+            },
+            {
+              "check": "the set changed no byte outside the front end, and kept every neighbour byte",
+              "result": "pass"
+            },
+            {
+              "check": "a radio that is right is not written again",
+              "result": "pass"
+            },
+            {
+              "check": "a panel change is set again, and read again",
+              "result": "pass"
+            },
+            {
+              "check": "a radio that does not take the write fails (exit 1)",
+              "result": "pass"
+            },
+            {
+              "check": "and takes it when it does",
+              "result": "pass"
+            },
+            {
+              "check": "a read that fails refuses (exit 2) and writes nothing",
+              "result": "pass"
+            },
+            {
+              "check": "and sets it again when the radio answers",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "name": "Message and receipt",
+      "choice6": "t3",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "Two browser round trips",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Two browser round trips",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "browser_steps": [
+        {
+          "check": "leg 1: both stations up",
+          "passed": true
+        },
+        {
+          "check": "leg 1: each station in the other's book",
+          "passed": true
+        },
+        {
+          "check": "leg 1: A sends to B",
+          "passed": true
+        },
+        {
+          "check": "leg 1: A's outbox follows the core",
+          "passed": true
+        },
+        {
+          "check": "leg 1: B's inbox shows it",
+          "passed": true
+        },
+        {
+          "check": "leg 1: B opens it (MSG-VIEW)",
+          "passed": true
+        },
+        {
+          "check": "leg 1: MSG-VIEW shows how it was heard, as get gives it",
+          "passed": true
+        },
+        {
+          "check": "leg 1: B sends the receipt",
+          "passed": true
+        },
+        {
+          "check": "leg 1: B's core has the receipt out",
+          "passed": true
+        },
+        {
+          "check": "leg 1: A's outbox shows the receipt",
+          "passed": true
+        },
+        {
+          "check": "leg 2: both stations up",
+          "passed": true
+        },
+        {
+          "check": "leg 2: each station in the other's book",
+          "passed": true
+        },
+        {
+          "check": "leg 2: A sends to B",
+          "passed": true
+        },
+        {
+          "check": "leg 2: A's outbox follows the core",
+          "passed": true
+        },
+        {
+          "check": "leg 2: B's inbox shows it",
+          "passed": true
+        },
+        {
+          "check": "leg 2: B opens it (MSG-VIEW)",
+          "passed": true
+        },
+        {
+          "check": "leg 2: MSG-VIEW shows how it was heard, as get gives it",
+          "passed": true
+        },
+        {
+          "check": "leg 2: B sends the receipt",
+          "passed": true
+        },
+        {
+          "check": "leg 2: B's core has the receipt out",
+          "passed": true
+        },
+        {
+          "check": "leg 2: A's outbox shows the receipt",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "name": "ALE reply windows",
+      "choice6": "ale",
+      "result": "delivery passed, B calls A timing failed",
+      "station_checks": [
+        {
+          "name": "T1 live reply windows, B calls A",
+          "result": "fail",
+          "checks": [
+            {
+              "check": "both controllers run their 5066 node on radio",
+              "result": "pass"
+            },
+            {
+              "check": "the caller's page: a headless page of its gale-web",
+              "result": "pass"
+            },
+            {
+              "check": "the called station grants ALE answers from STEPS",
+              "result": "pass"
+            },
+            {
+              "check": "the ARQ link comes up before the operator sends",
+              "result": "pass"
+            },
+            {
+              "check": "both stations lose the ALE link before the ARQ send",
+              "result": "pass"
+            },
+            {
+              "check": "ARQ link gone (#108): the kiosk walk passed its step: A sees that the ARQ send failed because the ALE link is gone",
+              "result": "pass"
+            },
+            {
+              "check": "SIS local transmission: the kiosk walk passed its step: A sees Sent for the non-ARQ transmission",
+              "result": "pass"
+            },
+            {
+              "check": "the called station's test drop set to data3 (arq_test_drop, as choice 6 sets it)",
+              "result": "pass"
+            },
+            {
+              "check": "the link: the caller's BOOK places the call and reads it linked; its controller offers ARQ",
+              "result": "pass"
+            },
+            {
+              "check": "B to A: live ALE reply window",
+              "result": "pass"
+            },
+            {
+              "check": "the live ARQ message: the kiosk walk passed its step: A and B see ARQ delivery confirmed for the message and its receipt",
+              "result": "pass"
+            },
+            {
+              "check": "the forced drop: the 3rd data frame dropped once at the called station, resent by the caller's node, taken on the second try; the message delivered whole (the caller's core told delivered)",
+              "result": "pass"
+            },
+            {
+              "check": "A: the receipt went back by ARQ and was confirmed delivered",
+              "result": "pass"
+            },
+            {
+              "check": "B to A: live 5066 reply window",
+              "result": "fail"
+            },
+            {
+              "check": "A to B: live 5066 reply window, the receipt",
+              "result": "fail"
+            }
+          ]
+        },
+        {
+          "name": "ARQ link gone: live ARQ data transfer (playwright -> playwright)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both stations up",
+              "result": "pass"
+            },
+            {
+              "check": "A sends to B: sent from MSG-COMPOSE as QQ9BBB2-1, its text 539 characters; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and services_list give them",
+              "result": "pass"
+            },
+            {
+              "check": "A sees that the ARQ send failed because the ALE link is gone",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "ARQ link gone: playwright",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "playwright stand ARQ: link-gone-b",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "SIS local transmission: live ARQ data transfer (playwright -> playwright)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both stations up",
+              "result": "pass"
+            },
+            {
+              "check": "A sends to B: sent from MSG-COMPOSE as QQ9BBB2-2, its text 24 characters; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and services_list give them",
+              "result": "pass"
+            },
+            {
+              "check": "B's inbox shows it: data-state received",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: the text whole and in order: TEXT holds the 22 characters sent (but spaces), in order",
+              "result": "pass"
+            },
+            {
+              "check": "A sees Sent for the non-ARQ transmission: Sent, and not Delivered for 10 s after",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "SIS local transmission: playwright",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "playwright stand ARQ: non-arq-b",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "controller stand ARQ, the forced drop: live ARQ data transfer (playwright -> playwright)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both stations up",
+              "result": "pass"
+            },
+            {
+              "check": "A sends to B: sent from MSG-COMPOSE as QQ9BBB2-3, its text 539 characters; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and services_list give them",
+              "result": "pass"
+            },
+            {
+              "check": "A's MSG-VIEW: it goes with ARQ: EVENTS: \"goes with ARQ\"",
+              "result": "pass"
+            },
+            {
+              "check": "B's inbox shows it: data-state received",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: the text whole and in order: TEXT holds the 420 characters sent (but spaces), in order",
+              "result": "pass"
+            },
+            {
+              "check": "B sends the receipt: queued from MSG-VIEW (K, y) as QQ9AAA1-1",
+              "result": "pass"
+            },
+            {
+              "check": "A's MSG-VIEW: ARQ confirmed the link transfer: EVENTS: \"5066 ARQ confirmed the link transfer\"",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: ARQ confirmed the receipt's link transfer: EVENTS: \"5066 ARQ confirmed the link transfer\", after \"goes with ARQ\"",
+              "result": "pass"
+            },
+            {
+              "check": "A's outbox shows the receipt: receipted (B sent QQ9AAA1-1)",
+              "result": "pass"
+            },
+            {
+              "check": "A and B see ARQ delivery confirmed for the message and its receipt",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "controller stand ARQ, the forced drop: playwright",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "playwright stand ARQ: windows-b",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "T1 live reply windows, A calls B",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both controllers run their 5066 node on radio",
+              "result": "pass"
+            },
+            {
+              "check": "the caller's page: a headless page of its gale-web",
+              "result": "pass"
+            },
+            {
+              "check": "the called station grants ALE answers from STEPS",
+              "result": "pass"
+            },
+            {
+              "check": "the ARQ link comes up before the operator sends",
+              "result": "pass"
+            },
+            {
+              "check": "both stations lose the ALE link before the ARQ send",
+              "result": "pass"
+            },
+            {
+              "check": "ARQ link gone (#108): the kiosk walk passed its step: A sees that the ARQ send failed because the ALE link is gone",
+              "result": "pass"
+            },
+            {
+              "check": "SIS local transmission: the kiosk walk passed its step: A sees Sent for the non-ARQ transmission",
+              "result": "pass"
+            },
+            {
+              "check": "the called station's test drop set to data3 (arq_test_drop, as choice 6 sets it)",
+              "result": "pass"
+            },
+            {
+              "check": "the link: the caller's BOOK places the call and reads it linked; its controller offers ARQ",
+              "result": "pass"
+            },
+            {
+              "check": "A to B: live ALE reply window",
+              "result": "pass"
+            },
+            {
+              "check": "the live ARQ message: the kiosk walk passed its step: A and B see ARQ delivery confirmed for the message and its receipt",
+              "result": "pass"
+            },
+            {
+              "check": "the forced drop: the 3rd data frame dropped once at the called station, resent by the caller's node, taken on the second try; the message delivered whole (the caller's core told delivered)",
+              "result": "pass"
+            },
+            {
+              "check": "B: the receipt went back by ARQ and was confirmed delivered",
+              "result": "pass"
+            },
+            {
+              "check": "A to B: live 5066 reply window",
+              "result": "pass"
+            },
+            {
+              "check": "B to A: live 5066 reply window, the receipt",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "ARQ link gone: live ARQ data transfer (playwright -> playwright)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both stations up",
+              "result": "pass"
+            },
+            {
+              "check": "A sends to B: sent from MSG-COMPOSE as QQ9AAA1-1, its text 539 characters; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and services_list give them",
+              "result": "pass"
+            },
+            {
+              "check": "A sees that the ARQ send failed because the ALE link is gone",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "ARQ link gone: playwright",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "playwright stand ARQ: link-gone-a",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "SIS local transmission: live ARQ data transfer (playwright -> playwright)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both stations up",
+              "result": "pass"
+            },
+            {
+              "check": "A sends to B: sent from MSG-COMPOSE as QQ9AAA1-2, its text 24 characters; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and services_list give them",
+              "result": "pass"
+            },
+            {
+              "check": "B's inbox shows it: data-state received",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: the text whole and in order: TEXT holds the 22 characters sent (but spaces), in order",
+              "result": "pass"
+            },
+            {
+              "check": "A sees Sent for the non-ARQ transmission: Sent, and not Delivered for 10 s after",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "SIS local transmission: playwright",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "playwright stand ARQ: non-arq-a",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "controller stand ARQ, the forced drop: live ARQ data transfer (playwright -> playwright)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both stations up",
+              "result": "pass"
+            },
+            {
+              "check": "A sends to B: sent from MSG-COMPOSE as QQ9AAA1-3, its text 539 characters; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and services_list give them",
+              "result": "pass"
+            },
+            {
+              "check": "A's MSG-VIEW: it goes with ARQ: EVENTS: \"goes with ARQ\"",
+              "result": "pass"
+            },
+            {
+              "check": "B's inbox shows it: data-state received",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: the text whole and in order: TEXT holds the 420 characters sent (but spaces), in order",
+              "result": "pass"
+            },
+            {
+              "check": "B sends the receipt: queued from MSG-VIEW (K, y) as QQ9BBB2-4",
+              "result": "pass"
+            },
+            {
+              "check": "A's MSG-VIEW: ARQ confirmed the link transfer: EVENTS: \"5066 ARQ confirmed the link transfer\"",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: ARQ confirmed the receipt's link transfer: EVENTS: \"5066 ARQ confirmed the link transfer\", after \"goes with ARQ\"",
+              "result": "pass"
+            },
+            {
+              "check": "A's outbox shows the receipt: receipted (B sent QQ9BBB2-4)",
+              "result": "pass"
+            },
+            {
+              "check": "A and B see ARQ delivery confirmed for the message and its receipt",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "controller stand ARQ, the forced drop: playwright",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "playwright stand ARQ: windows-a",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "name": "Automatic receipt",
+      "choice6": "standing",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "T1 the station runs itself (choice 6's stage 5 step)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "b: BBS-SETUP: machine mode ON (y); Acknowledge was auto QSL with no grant: saved off first; Acknowledge auto QSL (y); standing grants: auto-QSL (afmars), machine mode (afmars) (pressed F8 F10 b Home H",
+              "result": "pass"
+            },
+            {
+              "check": "a: its link format to b reads plain (was pna1)",
+              "result": "pass"
+            },
+            {
+              "check": "a to b: the sender composes to the far station and sends it (Ctrl+Enter, y): ; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and serv",
+              "result": "pass"
+            },
+            {
+              "check": "a to b: the sender's core has the message out: QQ9AAA1-1 sent",
+              "result": "pass"
+            },
+            {
+              "check": "a to b: the far core has it in, with no operator act there: received as PLAIN-57611E8B",
+              "result": "pass"
+            },
+            {
+              "check": "a to b: the far core keys its own QSL for it under its auto-QSL grant: the QSL went out as QQ9BBB2-1; the far core's standing modes: machine, auto_qsl",
+              "result": "pass"
+            },
+            {
+              "check": "a to b: the sender's core has the receipt from the far station: 22440 ms after y",
+              "result": "pass"
+            },
+            {
+              "check": "a to b: the sender's MSG-OUTBOX shows the message receipted: MSG-OUTBOX row QQ9AAA1-1 reads receipted",
+              "result": "pass"
+            },
+            {
+              "check": "b: this run's auto-QSL QQ9BBB2-1 before grant restore (sent, prevent an ACK retry): QQ9BBB2-1 cancelled from MSG-OUTBOX (x, y); the core reads cancelled",
+              "result": "pass"
+            },
+            {
+              "check": "b: machine mode and auto-QSL grants off, read back; machine mode OFF and Acknowledge auto as before",
+              "result": "pass"
+            },
+            {
+              "check": "a: its link format to b back to pna1",
+              "result": "pass"
+            },
+            {
+              "check": "a: BBS-SETUP: machine mode ON (y); Acknowledge was auto QSL with no grant: saved off first; Acknowledge auto QSL (y); standing grants: auto-QSL (afmars), machine mode (afmars) (pressed F8 F10 b Home H",
+              "result": "pass"
+            },
+            {
+              "check": "b: its link format to a reads plain (was pna1)",
+              "result": "pass"
+            },
+            {
+              "check": "b to a: the sender composes to the far station and sends it (Ctrl+Enter, y): ; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and serv",
+              "result": "pass"
+            },
+            {
+              "check": "b to a: the sender's core has the message out: QQ9BBB2-2 sent",
+              "result": "pass"
+            },
+            {
+              "check": "b to a: the far core has it in, with no operator act there: received as PLAIN-<call>",
+              "result": "pass"
+            },
+            {
+              "check": "b to a: the far core keys its own QSL for it under its auto-QSL grant: the QSL went out as QQ9AAA1-2; the far core's standing modes: machine, auto_qsl",
+              "result": "pass"
+            },
+            {
+              "check": "b to a: the sender's core has the receipt from the far station: 22724 ms after y",
+              "result": "pass"
+            },
+            {
+              "check": "b to a: the sender's MSG-OUTBOX shows the message receipted: MSG-OUTBOX row QQ9BBB2-2 reads receipted",
+              "result": "pass"
+            },
+            {
+              "check": "a: this run's auto-QSL QQ9AAA1-2 before grant restore (sent, prevent an ACK retry): QQ9AAA1-2 cancelled from MSG-OUTBOX (x, y); the core reads cancelled",
+              "result": "pass"
+            },
+            {
+              "check": "a: machine mode and auto-QSL grants off, read back; machine mode OFF and Acknowledge auto as before",
+              "result": "pass"
+            },
+            {
+              "check": "b: its link format to a back to pna1",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "name": "Emission control",
+      "choice6": "emcon",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "T1 EMCON revokes every grant (choice 6's EMCON step)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "a: BBS-SETUP: machine mode ON (y); Acknowledge was auto QSL with no grant: saved off first; Acknowledge auto QSL (y); standing grants: auto-QSL (afmars), machine mode (afmars) (pressed F8 F10 b Home H",
+              "result": "pass"
+            },
+            {
+              "check": "a: BBS-ROUTES: routing ON (y)",
+              "result": "pass"
+            },
+            {
+              "check": "a: STEPS: ALE ANSWER granted",
+              "result": "pass"
+            },
+            {
+              "check": "a: held in the core, at the station controller and at gale-key: machine mode, auto-QSL, routing, ALE answers",
+              "result": "pass"
+            },
+            {
+              "check": "a: pressed F11, no question",
+              "result": "pass"
+            },
+            {
+              "check": "a: EMCON on revoked every grant: none in the core, at the station controller or at gale-key (machine mode, auto-QSL, routing, ALE answers were on)",
+              "result": "pass"
+            },
+            {
+              "check": "a: the screen with EMCON on: radio silence ON, ALE answers off, standing grants none",
+              "result": "pass"
+            },
+            {
+              "check": "a: ALE call prepare refused for EMCON; gale-key not keyed, last key timestamp still 0",
+              "result": "pass"
+            },
+            {
+              "check": "a: second F11: EMCON still on, y to act.emcon.off.ask",
+              "result": "pass"
+            },
+            {
+              "check": "a: EMCON off granted nothing back: none in the core, at the station controller or at gale-key; the screen reads radio silence off, standing grants none",
+              "result": "pass"
+            },
+            {
+              "check": "a: SETTINGS e, y to act.emcon.on.ask: radio silence ON",
+              "result": "pass"
+            },
+            {
+              "check": "a: SETTINGS e, y to act.emcon.off.ask: radio silence off",
+              "result": "pass"
+            },
+            {
+              "check": "a: restored: EMCON off, no standing grant, machine mode OFF, Acknowledge auto, routing OFF as before",
+              "result": "pass"
+            },
+            {
+              "check": "b: BBS-SETUP: machine mode ON (y); Acknowledge was auto QSL with no grant: saved off first; Acknowledge auto QSL (y); standing grants: auto-QSL (afmars), machine mode (afmars) (pressed F8 F10 b Home H",
+              "result": "pass"
+            },
+            {
+              "check": "b: STEPS: ALE ANSWER granted",
+              "result": "pass"
+            },
+            {
+              "check": "b: held in the core, at the station controller: machine mode, auto-QSL, ALE answers",
+              "result": "pass"
+            },
+            {
+              "check": "b: pressed F11, no question",
+              "result": "pass"
+            },
+            {
+              "check": "b: EMCON on revoked every grant: none in the core, at the station controller (machine mode, auto-QSL, ALE answers were on)",
+              "result": "pass"
+            },
+            {
+              "check": "b: the screen with EMCON on: radio silence ON, ALE answers off, standing grants none",
+              "result": "pass"
+            },
+            {
+              "check": "b: ALE call prepare refused for EMCON",
+              "result": "pass"
+            },
+            {
+              "check": "b: second F11: EMCON still on, y to act.emcon.off.ask",
+              "result": "pass"
+            },
+            {
+              "check": "b: EMCON off granted nothing back: none in the core, at the station controller; the screen reads radio silence off, standing grants none",
+              "result": "pass"
+            },
+            {
+              "check": "b: SETTINGS e, y to act.emcon.on.ask: radio silence ON",
+              "result": "pass"
+            },
+            {
+              "check": "b: SETTINGS e, y to act.emcon.off.ask: radio silence off",
+              "result": "pass"
+            },
+            {
+              "check": "b: restored: EMCON off, no standing grant, machine mode OFF, Acknowledge auto, routing OFF as before",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "name": "Robust link setup",
+      "choice6": "rlsu",
+      "result": "A\u2019s first call timed out. Both directions delivered messages and receipts after a retry",
+      "station_checks": [
+        {
+          "name": "T1 RLSU and ARQ, B calls A",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both controllers run their 5066 node on radio",
+              "result": "pass"
+            },
+            {
+              "check": "the caller's page: a headless page of its gale-web",
+              "result": "pass"
+            },
+            {
+              "check": "the called station grants ALE answers from STEPS",
+              "result": "pass"
+            },
+            {
+              "check": "the ARQ link comes up before the operator sends",
+              "result": "pass"
+            },
+            {
+              "check": "both controllers establish the link using RLSU within its reply window",
+              "result": "pass"
+            },
+            {
+              "check": "the message and receipt both reach delivered in the kiosk",
+              "result": "pass"
+            },
+            {
+              "check": "the caller's BOOK r ends the RLSU link and both controllers' links clear within 45 s",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "RLSU ARQ delivery: live ARQ data transfer (playwright -> playwright)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both stations up",
+              "result": "pass"
+            },
+            {
+              "check": "A sends to B: sent from MSG-COMPOSE as QQ9BBB2-1, its text 539 characters; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and services_list give them",
+              "result": "pass"
+            },
+            {
+              "check": "A's MSG-VIEW: it goes with ARQ: EVENTS: \"goes with ARQ\"",
+              "result": "pass"
+            },
+            {
+              "check": "B's inbox shows it: data-state received",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: the text whole and in order: TEXT holds the 420 characters sent (but spaces), in order",
+              "result": "pass"
+            },
+            {
+              "check": "B sends the receipt: queued from MSG-VIEW (K, y) as QQ9AAA1-1",
+              "result": "pass"
+            },
+            {
+              "check": "A's MSG-VIEW: ARQ confirmed the link transfer: EVENTS: \"5066 ARQ confirmed the link transfer\"",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: ARQ confirmed the receipt's link transfer: EVENTS: \"5066 ARQ confirmed the link transfer\", after \"goes with ARQ\"",
+              "result": "pass"
+            },
+            {
+              "check": "A's outbox shows the receipt: receipted (B sent QQ9AAA1-1)",
+              "result": "pass"
+            },
+            {
+              "check": "A and B see ARQ delivery confirmed for the message and its receipt",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "RLSU ARQ delivery: playwright",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "playwright stand ARQ: rlsu-b",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "T1 RLSU and ARQ, A calls B",
+          "result": "fail",
+          "checks": [
+            {
+              "check": "both controllers run their 5066 node on radio",
+              "result": "pass"
+            },
+            {
+              "check": "the caller's page: a headless page of its gale-web",
+              "result": "pass"
+            },
+            {
+              "check": "the called station grants ALE answers from STEPS",
+              "result": "pass"
+            },
+            {
+              "check": "the ARQ link comes up before the operator sends",
+              "result": "fail"
+            }
+          ]
+        },
+        {
+          "name": "Station A ALE answers off",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Station A ALE answers off",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "Station B ALE answers off",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Station B ALE answers off",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "T1 RLSU and ARQ, A calls B",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both controllers run their 5066 node on radio",
+              "result": "pass"
+            },
+            {
+              "check": "the caller's page: a headless page of its gale-web",
+              "result": "pass"
+            },
+            {
+              "check": "the called station grants ALE answers from STEPS",
+              "result": "pass"
+            },
+            {
+              "check": "the ARQ link comes up before the operator sends",
+              "result": "pass"
+            },
+            {
+              "check": "both controllers establish the link using RLSU within its reply window",
+              "result": "pass"
+            },
+            {
+              "check": "the message and receipt both reach delivered in the kiosk",
+              "result": "pass"
+            },
+            {
+              "check": "the caller's BOOK r ends the RLSU link and both controllers' links clear within 45 s",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "RLSU ARQ delivery: live ARQ data transfer (playwright -> playwright)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "both stations up",
+              "result": "pass"
+            },
+            {
+              "check": "A sends to B: sent from MSG-COMPOSE as QQ9AAA1-1, its text 539 characters; the y question named service AFMARS, channel QAF2 and station ID none goes out, as the core's get, channels_list and services_list give them",
+              "result": "pass"
+            },
+            {
+              "check": "A's MSG-VIEW: it goes with ARQ: EVENTS: \"goes with ARQ\"",
+              "result": "pass"
+            },
+            {
+              "check": "B's inbox shows it: data-state received",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: the text whole and in order: TEXT holds the 420 characters sent (but spaces), in order",
+              "result": "pass"
+            },
+            {
+              "check": "B sends the receipt: queued from MSG-VIEW (K, y) as QQ9BBB2-1",
+              "result": "pass"
+            },
+            {
+              "check": "A's MSG-VIEW: ARQ confirmed the link transfer: EVENTS: \"5066 ARQ confirmed the link transfer\"",
+              "result": "pass"
+            },
+            {
+              "check": "B's MSG-VIEW: ARQ confirmed the receipt's link transfer: EVENTS: \"5066 ARQ confirmed the link transfer\", after \"goes with ARQ\"",
+              "result": "pass"
+            },
+            {
+              "check": "A's outbox shows the receipt: receipted (B sent QQ9BBB2-1)",
+              "result": "pass"
+            },
+            {
+              "check": "A and B see ARQ delivery confirmed for the message and its receipt",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "RLSU ARQ delivery: playwright",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "playwright stand ARQ: rlsu-a",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "Station A ALE answers off",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Station A ALE answers off",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "Station B ALE answers off",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Station B ALE answers off",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "name": "Follow-on channels",
+      "choice6": "follow-on",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "AQC stand (real core, gale-rx, gale-key, live-110a, ale-link with AQC, the 5066 node on the Appendix A transmitters; the air simulated audio)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "stand up",
+              "result": "pass"
+            },
+            {
+              "check": "stand down: every unit stopped",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "AQC stand: AQC-ALE (#155), baseline 2G then AQC both ways",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "B's ALE ANSWER granted by the operator's step",
+              "result": "pass"
+            },
+            {
+              "check": "A calls B by baseline 2G: both ends linked, with no AQC resource at either (A.4.5.1)",
+              "result": "pass"
+            },
+            {
+              "check": "A releases the baseline 2G link: neither end holds it, each radio at rest",
+              "result": "pass"
+            },
+            {
+              "check": "A turned to AQC",
+              "result": "pass"
+            },
+            {
+              "check": "A calls B by AQC: both ends linked, each with the AQC resource agreed",
+              "result": "pass"
+            },
+            {
+              "check": "A releases the AQC link: neither end holds it, each radio at rest",
+              "result": "pass"
+            },
+            {
+              "check": "A's ALE ANSWER granted by the operator's step",
+              "result": "pass"
+            },
+            {
+              "check": "B calls A by AQC: both ends linked, each with the AQC resource agreed",
+              "result": "pass"
+            },
+            {
+              "check": "B releases the AQC link: neither end holds it, each radio at rest",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "AQC stand: follow-on channel (#154), B calls A (gale-key called)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "A's ALE ANSWER and follow-on reply grants, each by the operator's y",
+              "result": "pass"
+            },
+            {
+              "check": "both rest on the calling channel QAF2 before the call",
+              "result": "pass"
+            },
+            {
+              "check": "each station books the other under the service (book_put)",
+              "result": "pass"
+            },
+            {
+              "check": "B calls A with follow_on data: both links move to QAF1",
+              "result": "pass"
+            },
+            {
+              "check": "the called station A (gale-key): controller and dial on the follow-on channel QAF1",
+              "result": "pass"
+            },
+            {
+              "check": "the caller B: controller and dial on the follow-on channel QAF1",
+              "result": "pass"
+            },
+            {
+              "check": "B's message to A and A's receipt, every burst on QAF1",
+              "result": "pass"
+            },
+            {
+              "check": "B releases the link: neither holds a link or a claim, each radio back on QAF2",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "AQC stand: follow-on channel (#154), A calls B (the radio head called)",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "B's ALE ANSWER and follow-on reply grants, each by the operator's y",
+              "result": "pass"
+            },
+            {
+              "check": "both rest on the calling channel QAF2 before the call",
+              "result": "pass"
+            },
+            {
+              "check": "each station books the other under the service (book_put)",
+              "result": "pass"
+            },
+            {
+              "check": "A calls B with follow_on data: both links move to QAF1",
+              "result": "pass"
+            },
+            {
+              "check": "the called station B (the radio head): controller and dial on the follow-on channel QAF1",
+              "result": "pass"
+            },
+            {
+              "check": "the caller A: controller and dial on the follow-on channel QAF1",
+              "result": "pass"
+            },
+            {
+              "check": "A's message to B and B's receipt, every burst on QAF1",
+              "result": "pass"
+            },
+            {
+              "check": "A releases the link: neither holds a link or a claim, each radio back on QAF2",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "name": "Digital voice",
+      "choice6": "voice",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "Bidirectional Codec2 700C through the kiosks",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Bidirectional Codec2 700C through the kiosks",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "voice": [
+        {
+          "direction": 0,
+          "ready_ms": 7106,
+          "passed": true
+        },
+        {
+          "direction": 1,
+          "ready_ms": 11545,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "name": "Worked services",
+      "choice6": "scan-services",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "a change worked services",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "a change worked services",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "a restore worked services",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "a restore worked services",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "b change worked services",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "b change worked services",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "b restore worked services",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "b restore worked services",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "offline": [
+        {
+          "script": "tests/test_scan_services_leg.py",
+          "case": "all",
+          "tests": 30,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "name": "Channel labels",
+      "choice6": "word-label",
+      "result": "fixture",
+      "offline": [
+        {
+          "script": "tests/test_word_label_leg.py",
+          "case": "all",
+          "tests": 14,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "name": "Payload modes",
+      "choice6": "payload-modes",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "T1 payload modes",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "start self-receive controller stand",
+              "result": "pass"
+            },
+            {
+              "check": "key and verify every configured Compose payload mode",
+              "result": "pass"
+            },
+            {
+              "check": "stop self-receive stand",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "received_modes": [
+        "600S",
+        "75S",
+        "75L",
+        "1200S",
+        "4800S"
+      ]
+    },
+    {
+      "chapter": 17,
+      "name": "Transmit status",
+      "choice6": "tx-read",
+      "result": "pass",
+      "station_checks": [
+        {
+          "name": "Controller TX read on the stand radio",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Controller TX read on the stand radio",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "offline": [
+        {
+          "script": "tests/test_tx_read_leg.py",
+          "case": "all",
+          "tests": 10,
+          "passed": true
+        }
+      ],
+      "simulated_radio": {
+        "f7": "80",
+        "bd": "ff",
+        "ptt_tx": false
+      }
+    },
+    {
+      "chapter": 18,
+      "name": "Collective calls",
+      "choice6": "collective",
+      "result": "group call missed its response slot, AnyCall and AllCall passed",
+      "station_checks": [
+        {
+          "name": "Group, AnyCall and AllCall",
+          "result": "fail",
+          "checks": [
+            {
+              "check": "Group, AnyCall and AllCall",
+              "result": "fail"
+            }
+          ]
+        }
+      ],
+      "calls": [
+        "FAIL group: unexpected Appendix A outcome",
+        "PASS anycall Appendix A",
+        "PASS allcall Appendix A"
+      ]
+    },
+    {
+      "chapter": 19,
+      "name": "Controller authority",
+      "choice6": "key-order",
+      "result": "fixture",
+      "offline": [
+        {
+          "script": "tests/test_key_order_leg.py",
+          "case": "all",
+          "tests": 12,
+          "passed": true
+        },
+        {
+          "script": "tests/test_gale_key.py",
+          "case": "ControllerOnly",
+          "tests": 17,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "name": "Transmit interlocks",
+      "choice6": "air-steps",
+      "result": "fixture",
+      "offline": [
+        {
+          "script": "tests/test_air_steps_leg.py",
+          "case": "all",
+          "tests": 15,
+          "passed": true
+        },
+        {
+          "script": "tests/test_step0_keyed.py",
+          "case": "all",
+          "tests": 43,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "name": "Link quality polling",
+      "choice6": "lqa-poll",
+      "result": "polls and channel selection passed, manual link release failed",
+      "station_checks": [
+        {
+          "name": "controller stand: ALE LQA, polled both ways, and the channel chosen by it (BOOK l)",
+          "result": "fail",
+          "checks": [
+            {
+              "check": "the stand has a second channel X where the answer may key, besides the park P",
+              "result": "pass"
+            },
+            {
+              "check": "the stand's pages: a headless page of each station's gale-web",
+              "result": "pass"
+            },
+            {
+              "check": "each station in the other's BOOK",
+              "result": "pass"
+            },
+            {
+              "check": "both cores advertise LQA polling and choice by LQA (ale_calls)",
+              "result": "pass"
+            },
+            {
+              "check": "ALE ANSWER granted on A and on B (SETTINGS > STEPS by keys)",
+              "result": "pass"
+            },
+            {
+              "check": "A polls B on QAF2 from BOOK (the pick's poll row, y): its question says it measures and ends; BOOK shows the poll with A's stored LQA for B there, ale_calls polled on that channel",
+              "result": "pass"
+            },
+            {
+              "check": "A's store holds B on QAF2, and B's store A on QAF2, each measured both ways",
+              "result": "pass"
+            },
+            {
+              "check": "A parked on QAF1, its controller restarted; ALE ANSWER granted on A after it (STEPS)",
+              "result": "pass"
+            },
+            {
+              "check": "B polls A on QAF1 from BOOK: its question says it measures and ends; BOOK shows the poll with B's stored LQA for A there, ale_calls polled on that channel",
+              "result": "pass"
+            },
+            {
+              "check": "B's store holds A on QAF1, and A's store B on QAF1, each measured both ways",
+              "result": "pass"
+            },
+            {
+              "check": "A parked on QAF2, its controller restarted; ALE ANSWER granted on A after it (STEPS)",
+              "result": "pass"
+            },
+            {
+              "check": "B polls A on QAF2 again from BOOK, so B's newest measurement is QAF2's",
+              "result": "pass"
+            },
+            {
+              "check": "B's store holds A on QAF2 and on QAF1, QAF2 the newer, and the air made them measure apart (QAF2 noisy, QAF1 clean)",
+              "result": "pass"
+            },
+            {
+              "check": "B's store ranks QAF1 above QAF2 (141B A.5.4.5.1), and QAF2 is the newer",
+              "result": "pass"
+            },
+            {
+              "check": "A parked on QAF1, its controller restarted; ALE ANSWER granted on A after it (STEPS)",
+              "result": "pass"
+            },
+            {
+              "check": "B calls A from BOOK with the best channel by LQA: the pick offers it and a poll on each channel; the core's prepare and B's question name QAF1, ranked; the call links on QAF1 (BOOK and ale_calls)",
+              "result": "pass"
+            },
+            {
+              "check": "B's pick offers no poll without a named channel, and shows beside QAF2 and QAF1 the LQA B's controller stored with A (by tag)",
+              "result": "pass"
+            },
+            {
+              "check": "B ends the link on QAF1 from BOOK (r, y)",
+              "result": "fail"
+            },
+            {
+              "check": "A parked on QAF2 again (the stand as it was)",
+              "result": "pass"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "name": "Link quality by service",
+      "choice6": "lqa-service",
+      "result": "fixture and cleanup",
+      "station_checks": [
+        {
+          "name": "ALE answers off a",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "ALE answers off a",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "Settings show ALE answers off a",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Settings show ALE answers off a",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "EMCON released a",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "EMCON released a",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "ALE answers off b",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "ALE answers off b",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "Settings show ALE answers off b",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "Settings show ALE answers off b",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "name": "EMCON released b",
+          "result": "pass",
+          "checks": [
+            {
+              "check": "EMCON released b",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "offline": [
+        {
+          "script": "tests/test_lqa_service_leg.py",
+          "case": "all",
+          "tests": 17,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

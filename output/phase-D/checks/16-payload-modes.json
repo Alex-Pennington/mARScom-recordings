@@ -1,0 +1,55 @@
+{
+  "chapter": 16,
+  "title": "Payload modes",
+  "file": "16-payload-modes.mp4",
+  "sha256": "f9614c3cc0ddf01926292628b0b80ad9e983c45ecbd51939dc65ae087b5274bc",
+  "frames": 2715,
+  "seconds": 90.5,
+  "shots": 32,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    6083,
+    18
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": [
+    {
+      "start_frame": 505,
+      "frames": 65,
+      "receiver": "A",
+      "source_correlation": 0.99851
+    },
+    {
+      "start_frame": 930,
+      "frames": 155,
+      "receiver": "A",
+      "source_correlation": 0.99875
+    },
+    {
+      "start_frame": 1445,
+      "frames": 315,
+      "receiver": "A",
+      "source_correlation": 0.99899
+    },
+    {
+      "start_frame": 2120,
+      "frames": 65,
+      "receiver": "A",
+      "source_correlation": 0.99871
+    },
+    {
+      "start_frame": 2545,
+      "frames": 50,
+      "receiver": "A",
+      "source_correlation": 0.99888
+    }
+  ]
+}

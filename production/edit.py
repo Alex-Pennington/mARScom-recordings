@@ -54,8 +54,9 @@ def title_for(keys,scr,question):
     'BBS-SETUP':('Automatic operation','Review the settings for the station’s automatic responses.')}.get(scr,('Station controls','Follow the key sequence in the active panel and check the resulting station state.'))
 
 def make(i,part=None):
-    if i==8 and not part:
+    if i==8 and not part and get(P/'takes'/TAKES[i]/'result.json')['result']!='pass':
         return combine_windows()
+
     slug,title,desc=ROWS[i-1]
     target=P/'edits'/(fname(i) if not part else 'direction-'+part);target.mkdir(parents=True,exist_ok=True)
     t=part or TAKES.get(i)
@@ -75,6 +76,9 @@ def make(i,part=None):
     if t:
         report=get(take/'result.json')
         status=report['result']
+        if i!=22 and not part and status!='pass':
+            raise ValueError(f'{t} needs review before editing')
+
         calls={s['key'].upper():s['call'] for s in get(take/'stations.json')}
         events=sorted(map(json.loads,(take/'events').read_text().splitlines()),key=lambda e:e['ms'])
         since=0
@@ -183,11 +187,12 @@ def make(i,part=None):
                 arrow=key.startswith('Arrow') or key=='Home'
                 stack=(key==prev and arrow) or (key in ('F10','F8') and prev in ('F8','F10')) or (key in ('x','b','p','s') and prev in ('F10','x')) or (key in ('l','ArrowDown','ArrowUp') and prev=='Home') or (prev=='F3' and key=='Home') or (key=='Enter' and prev.startswith('text:'))
                 if key==prev and key=='F8':stack=False
+                if key==prev=='Tab':stack=True
                 if key=='Enter' and prev in ('Home','ArrowDown','ArrowUp') and e['source']=='cdp':stack=True
                 if key=='b' and prev=='F10' and e['source']=='cdp':stack=True
                 if key in ('p','s','b') and len(seq)>=4:stack=False
                 if key=='F10' and prev=='F8' and len(seq)>1:stack=False
-                if e['id']==last['id'] and gap<3200 and (typing or (stack and len(seq)<6)):
+                if e['id']==last['id'] and gap<3200 and (typing or (stack and len(seq)<(10 if key=="Tab" else 6))):
                     grouped[-1].append(e);continue
             grouped.append([e])
         byid=collections.defaultdict(list)
@@ -218,6 +223,10 @@ def make(i,part=None):
             if seq[-1].startswith('Click'):
                 klist=['Click'];heading='Open the receive log' if i==16 else 'Select the control'
                 note='The test opens the receiver log to check the decoded transmission.' if i==16 else 'The test selects this control with the pointer.'
+            if i==13 and 'compose-send-voice-clip' in seq[-1]:
+                heading='Check the voice option';note='The station checks the voice clip action in Compose.'
+            if i==13 and seq[-1]=='Tab' and len(seq)>1:
+                heading='Move to the voice control';note='Tab moves the focus to the control for sending a voice clip.'
             if i==13 and 'view-voice-play' in seq[-1]:
                 heading='Check voice playback';note='The receiver opens the decoded clip for playback. The soundtrack carries only the software link.'
             if i==22:
@@ -232,6 +241,8 @@ def make(i,part=None):
                 heading='Inspect reception details';note='Step through the decoded text, events and message properties.'
             seconds=3.2 if q or seq[-1]=='Ctrl+Enter' or typing or heading=='Receipt confirmed' else 2.15
             if i!=7 and len(grouped)>30 and seconds<3:seconds=1.8
+            if klist==['F10','F8'] or klist==['F10']:seconds=1.6
+            if seq[-1]=='F11':seconds=3.8
             moves.append((first['ms'],'screen',dict(title=heading,desc=note,keys=klist,tag=scr,side=k,ms=focus['ms'],files=files(focus['ms'],focus),duration=seconds)))
         for _,kind,opts in sorted(moves,key=lambda v:v[0]):
             sec=opts.pop('duration')

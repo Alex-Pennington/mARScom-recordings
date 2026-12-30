@@ -1,0 +1,24 @@
+{
+  "chapter": 20,
+  "title": "Transmit interlocks",
+  "file": "20-air-steps.mp4",
+  "sha256": "6b23273e1809f88cfb6897389df365a6a9a169cee19475d19a02a562dd2b7823",
+  "frames": 600,
+  "seconds": 20.0,
+  "shots": 2,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

@@ -19,7 +19,7 @@ if lane:
     # A second local pair can film a different test, with separate ports, multicast groups and browsers.
     for spec in rt.STATIONS:
         for k in ('api','web','rtp','modem','ale','s5066','s5066rec','chan'):
-            spec[k]+=lane*10000
+            spec[k]+=lane*8000
         spec['group']=spec['group'].replace('.85.',f'.{85+lane}.')
     rt.PORTS=sorted(set.union(*(set(rt.station_ports(s)) for s in rt.STATIONS)))
 # Reuse only the suite's private Phase 8 local fixture adapter. Do not invoke its hardwired pair test.

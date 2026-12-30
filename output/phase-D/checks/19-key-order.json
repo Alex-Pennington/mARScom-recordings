@@ -1,0 +1,24 @@
+{
+  "chapter": 19,
+  "title": "Controller authority",
+  "file": "19-key-order.mp4",
+  "sha256": "35d1bf2051f9974e33ff5e97964d3d702267a5f4a2598cf60f6886c88e8e360e",
+  "frames": 600,
+  "seconds": 20.0,
+  "shots": 2,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

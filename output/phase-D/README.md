@@ -1,6 +1,6 @@
 # T6 · Software-only sequence
 
-**9 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
+**12 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
 
 The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.
 
@@ -17,3 +17,6 @@ The software stand uses simulated radios, local processes and test service table
 | 07 | [Message and receipt](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/07-t3.mp4) | 01:59 | Send a message, return a station receipt and repeat in the opposite direction. |
 | 14 | [Worked services](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/14-scan-services.mp4) | 01:16 | Change the services in Settings, check the new list and restore the original selection. |
 | 15 | [Channel labels](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/15-word-label.mp4) | 00:10 | Check how the scanner and controller record the channel of each received ALE word. |
+| 16 | [Payload modes](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/16-payload-modes.mp4) | 01:31 | Use station A’s own receiver to check each configured numeric mode in Compose. |
+| 19 | [Controller authority](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/19-key-order.mp4) | 00:20 | Check which requests the keying service accepts from a station controller. |
+| 20 | [Transmit interlocks](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/20-air-steps.mp4) | 00:20 | Run the bench, push-to-talk and first transmission checks on a simulated station. |

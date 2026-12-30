@@ -2,7 +2,15 @@
 
 ## T6 · Software-only sequence
 
-[**Watch the Phase D chapters**](output/phase-D/) in choice 6 order. Each file uses the pilot’s 1080p layout. The recording combines local appliance runs with labeled offline fixtures for equipment-specific checks.
+[**Full recording · 38:52**](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/T6-software.mp4) · [22 individual videos and start times](output/phase-D/) · [Storyboard PDF](output/phase-D/T6-storyboard.pdf) · [Offline player](output/phase-D/T6-review.html)
+
+[![Robust link setup with the two station kiosks and station A’s receive waveform](output/phase-D/T6-cover.jpg)](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/T6-software.mp4)
+
+The film follows the 22 entries in the candidate 9 choice 6 menu. The software stations use simulated radios. Labeled offline checks cover steps that require equipment or data unavailable on the stand. The recording keeps the kiosk screens and key overlays visible for reading. The 48 kHz stereo track carries station A’s receive audio on the left and station B’s on the right.
+
+**Test results** include acknowledgment timeouts in chapter 8, a robust-link timeout followed by a successful retry in chapter 11, a missed group reply in chapter 18 and a manual release failure in chapter 21. [Review the exceptions](output/phase-D/#test-exceptions-and-retries) · [Inspect the individual checks](output/phase-D/test-results.json) · [Read the capture method](production/)
+
+For offline navigation, save `T6-review.html` and `T6-software.mp4` in the same folder. Open the HTML file to jump to a chapter, shot or modem burst.
 
 ## T1 · Message and receipt
 

@@ -93,11 +93,19 @@ function markCue() {
   if (!active) return;
   active.setAttribute('aria-current', 'true');
   active.firstChild.innerHTML = '<svg aria-hidden="true"><use href="#wave"/></svg>';
+  revealActive();
+}
+
+// A responsive host can resize the iframe without a change in playback position.
+function revealActive() {
+  if (!active || !list.clientHeight) return;
   if (active.offsetTop < list.scrollTop ||
       active.offsetTop + active.offsetHeight > list.scrollTop + list.clientHeight) {
-    list.scrollTop = active.offsetTop - list.clientHeight / 3;
+    const visible = Math.floor(list.clientHeight / active.offsetHeight);
+    list.scrollTop = active.offsetTop - Math.floor(visible / 3) * active.offsetHeight;
   }
 }
+if (window.ResizeObserver) new ResizeObserver(revealActive).observe(list);
 
 function sync() {
   const n = frame();

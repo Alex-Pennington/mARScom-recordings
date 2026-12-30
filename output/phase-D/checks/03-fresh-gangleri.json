@@ -1,0 +1,24 @@
+{
+  "chapter": 3,
+  "title": "Prepare station A",
+  "file": "03-fresh-gangleri.mp4",
+  "sha256": "51d9dcf95d196f6e49a2c2b91789c0031cb6d051a41962fd353c163e45bd0928",
+  "frames": 450,
+  "seconds": 15.0,
+  "shots": 2,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

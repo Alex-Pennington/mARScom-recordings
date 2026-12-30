@@ -1,0 +1,24 @@
+{
+  "chapter": 4,
+  "title": "Prepare station B",
+  "file": "04-fresh-har.mp4",
+  "sha256": "b67448ec4af7a7a619c6eb7c2fa48eff666aa8bcbad1955a1f9dd1fc7950b9af",
+  "frames": 180,
+  "seconds": 6.0,
+  "shots": 1,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

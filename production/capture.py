@@ -105,7 +105,9 @@ class Live(rt.Stand):
             with (O/(k+'.rtp')).open('wb') as audio,(O/(k+'.err')).open('w') as err:
                 self.taps.append(sp.Popen([sys.executable,'-IB',S/'tools/rtp_tap.py',x.s['group'],str(x.s['rtp']),network()],stdout=audio,stderr=err))
         (O/'stations.json').write_text(json.dumps(self.specs,indent=2))
-        time.sleep(.35)
+        deadline=time.monotonic()+12
+        while time.monotonic()<deadline and not all((O/(k+'.rtp')).stat().st_size>9800 for k in 'AB'):
+            time.sleep(.1)
         assert all((O/(k+'.rtp')).stat().st_size for k in 'AB')
         say('Both RTP taps running')
     def close(self):
@@ -170,7 +172,7 @@ def run():
             check('Two browser round trips',res.returncode==0 and result['ok'] and len(result['steps'])==20,result['steps'][-1])
         elif label=='ale':aw.run_ale_case(summary,rundir,st,env,str(O/'walk'),say)
         elif label=='windows':
-            for rev in (False,True):aw.run_arq_case(summary,rundir,st,env,say,reply_windows=True,reverse=rev)
+            for rev in ((False,) if os.getenv('ONE_WAY')=='B' else (True,) if os.getenv('ONE_WAY')=='A' else (False,True)):aw.run_arq_case(summary,rundir,st,env,say,reply_windows=True,reverse=rev)
         elif label=='standing':aw.run_standing_step_case(summary,rundir,st,env,say)
         elif label=='emcon':aw.run_emcon_step_case(summary,rundir,st,env,say)
         elif label=='lqa':

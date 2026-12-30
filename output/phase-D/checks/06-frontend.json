@@ -1,0 +1,24 @@
+{
+  "chapter": 6,
+  "title": "Radio front end",
+  "file": "06-frontend.mp4",
+  "sha256": "6f92d9609a9d7cca3113380c56f7f75d9937857e0dae67892937e8bec37d58ef",
+  "frames": 660,
+  "seconds": 22.0,
+  "shots": 3,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

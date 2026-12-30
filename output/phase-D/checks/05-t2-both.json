@@ -1,0 +1,24 @@
+{
+  "chapter": 5,
+  "title": "Paired readiness",
+  "file": "05-t2-both.mp4",
+  "sha256": "938b44bcde7bed423649031717e6b269c5afa83c0a878f01756addde08d72e3e",
+  "frames": 415,
+  "seconds": 13.833,
+  "shots": 2,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

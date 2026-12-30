@@ -5,7 +5,7 @@ r=Path(os.environ['ROOT'])
 tests=r/'release/station/tests'
 out=r/'production/fixtures'
 out.mkdir(exist_ok=True,parents=True)
-for name in sys.argv[1:] or ['scan_services_leg','word_label_leg','tx_read_leg','key_order_leg','gale_key:ControllerOnly','air_steps_leg','step0_keyed','lqa_service_leg','ale_leg']:
+for name in sys.argv[1:] or ['scan_services_leg','word_label_leg','tx_read_leg','key_order_leg','gale_key:ControllerOnly','air_steps_leg','step0_keyed','lqa_service_leg','ale_leg','fresh_station:StationRun']:
     suite,_,case=name.partition(':')
     args=[sys.executable,'-IB',f'test_{suite}.py','-v']+([case] if case else [])
     start=time.time()

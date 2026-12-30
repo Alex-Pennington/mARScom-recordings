@@ -13,6 +13,6 @@ for n in "$@"; do
   mkdir -p "$dir/proof"
   node "$here/video.mjs" "$dir" proof
   if [ "${PROOF:-0}" == 1 ];then continue;fi
-  node "$here/video.mjs" "$dir" | ffmpeg -hide_banner -loglevel error -y -f rawvideo -pixel_format rgba -s 1920x1080 -framerate 6 -i pipe:0 -i "$dir/link.wav" -vf 'fps=30,format=yuv420p' -c:v libx264 -preset veryfast -crf "${CRF:-24}" -g 240 -threads 3 -af 'volume=-9dB' -c:a aac -b:a 160k -movflags +faststart "$dir/chapter.mp4"
+  node "$here/video.mjs" "$dir" | ffmpeg -hide_banner -loglevel error -y -f rawvideo -pixel_format rgba -s 1920x1080 -framerate 6 -i pipe:0 -i "$dir/link.wav" -filter_threads 1 -vf 'format=yuv420p,fps=30' -c:v libx264 -preset veryfast -crf "${CRF:-24}" -g 240 -threads 3 -af 'volume=-9dB' -c:a aac -b:a 160k -movflags +faststart "$dir/chapter.mp4"
   cp "$dir/chapter.mp4" "$out"
 done

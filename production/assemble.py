@@ -9,12 +9,16 @@ def mux():
     work.mkdir(exist_ok=True)
     timeline=[';FFMETADATA1','title=mARScom · T6 software-only sequence','artist=mARScom']
     parts=['ffconcat version 1.0'];pos=0;stats=[]
+    compact=os.environ.get('COMPACT')=='1'
     with wave.open(str(work/'stereo.wav'),'wb') as h:
         h.setparams((2,2,48000,0,'NONE',''))
         for i,(_,name,_) in enumerate(ROWS,1):
             info=verify(i)
             slug=fname(i)
             film=d/'chapters'/(slug+'.mp4')
+            if compact and i==8:
+                film=work/film.name
+                check(film,info['frames'])
             start=pos
             n=info['frames']
             pos+=n
@@ -37,6 +41,8 @@ def mux():
         assert b['name'] in a['tags']['title']
     assert path.stat().st_size<100*1024*1024
     audit=dict(file=path.name,frames=pos,seconds=round(pos/30,3),sha256=sha(path),fps=30,size=[1920,1080],sample_rate=48000,codec='H.264 / AAC',chapters=stats)
+    if compact:
+        audit['master_video_note']='Chapter 08 uses a smaller H.264 encode from the same original edit. The PCM audio and all shot times are unchanged.'
     (d/'verified.json').write_text(json.dumps(audit,indent=2)+'\n')
     print('Master',pos/30,'s',path.stat().st_size,'bytes')
 if __name__=='__main__':mux()

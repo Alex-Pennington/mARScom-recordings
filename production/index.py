@@ -33,7 +33,12 @@ def update():
         if not outcome:
             outcome=json.loads((work/'edits'/fname(i)/'edit.json').read_text())['result']
         if outcome not in ('pass','fixture','fixture and cleanup'):
-            notes.append(f'- **{i:02} · {name}** — {outcome[0].upper()+outcome[1:]}.')
+            exceptions={
+                8:'Both messages and receipts arrived. When B called A, the controllers logged unexpected acknowledgment timeouts in both directions.',
+                11:'Station A’s first call timed out. A new pair completed the return call and delivered the message and receipt. Both attempts are shown.',
+                18:'The group call received no response in the required slot. AnyCall and AllCall passed their silence checks.',
+                21:'The call linked on the highest-ranked channel, QAF1. When the operator tried to release it, the station reported no active link. Cleanup passed.'}
+            notes.append(f'- **{i:02} · {name}** — '+exceptions.get(i,outcome[0].upper()+outcome[1:]+'.'))
         entries.append(f'| {i:02} | {link} | '+(f'{clock(n/30)} | ' if final.exists() else '')+f'{clock(frames/30)} | {desc} |')
         n+=frames
     lines=['# T6 · Software-only sequence','']
@@ -47,7 +52,7 @@ def update():
     lines+=['The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.','',
     'The software stand uses simulated radios, local processes and test service tables. Chapters marked **Offline fixture** show results from the named automated checks. Hardware installation, physical scanner performance, RF output, antenna loads and WWV synchronization remain outside this run.','']
     lines+=['[Production method and test coverage](../../production/) · [Source menu](https://github.com/Alex-Pennington/mARScom/blob/d51d166178b2969479f7b0eb7e64824db623d527/tools/harness_targets.json#L376)','']
-    if notes:lines+=['## Checks that did not pass','',*notes,'']
+    if notes:lines+=['## Test exceptions and retries','',*notes,'']
     lines+=['## Recordings','','| # | Chapter | '+('Start | ' if final.exists() else '')+'Length | What to watch for |','|---|---|'+('---|' if final.exists() else '')+'---|---|',*entries,'']
     for path in sorted((d/'checks').glob('*.json')):
         checks.append(sha(path)+'  checks/'+path.name)

@@ -1,0 +1,49 @@
+{
+  "chapter": 9,
+  "title": "Automatic receipt",
+  "file": "09-standing.mp4",
+  "sha256": "2f8fd8d945b031b884ff4bea95a29589ecb88e7eed03cd2291ce1b7bb076d6c5",
+  "frames": 4705,
+  "seconds": 156.833,
+  "shots": 57,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    6086,
+    5865
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": [
+    {
+      "start_frame": 1555,
+      "frames": 225,
+      "receiver": "B",
+      "source_correlation": 0.99942
+    },
+    {
+      "start_frame": 1780,
+      "frames": 120,
+      "receiver": "A",
+      "source_correlation": 0.9958
+    },
+    {
+      "start_frame": 3625,
+      "frames": 225,
+      "receiver": "A",
+      "source_correlation": 0.99631
+    },
+    {
+      "start_frame": 3850,
+      "frames": 120,
+      "receiver": "B",
+      "source_correlation": 0.9993
+    }
+  ]
+}

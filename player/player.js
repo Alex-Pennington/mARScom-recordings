@@ -125,7 +125,7 @@ function sync() {
     byId('position').textContent = 'Chapter ' + pad(i + 1) + ' / ' + chapters.length;
     byId('current-title').textContent = current.name;
     byId('description').textContent = current.description;
-    byId('clip').href = 'output/phase-D/chapters/' + current.file + (current.file === '13-voice.mp4' ? '?v=6f270b063cd9' : '');
+    byId('clip').href = 'output/phase-D/chapters/' + current.file + (current.file === '13-voice.mp4' ? '?v=4a0fd427a9fb' : '');
     byId('clip').firstChild.textContent = 'Chapter ' + pad(i + 1);
     byId('skip').disabled = i === chapters.length - 1;
     byId('prev').disabled = i === 0;

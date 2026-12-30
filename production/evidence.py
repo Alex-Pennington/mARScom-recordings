@@ -1,7 +1,8 @@
 """Index recorded checks separately from the media QA results."""
+from pathlib import Path
 from scenes import ROWS,TAKES,CARDS,fname
 from verify import p,load,d
-import json,re
+import json,re,os
 
 def clean(s):
     s=re.sub(r'/workspace/[^ ]+','[local file]',s)
@@ -14,6 +15,8 @@ def recorded(t):
         checks=[dict(check=clean(z['label']),result=z['result']) for z in ph['steps']]) for ph in r['phases']]
 
 def build():
+    menu=load(Path(os.environ['S'])/'tools/harness_targets.json')['systems']['choice6']
+    assert ['st:'+row[0] for row in ROWS]==menu
     rows=[]
     for i,(slug,name,desc) in enumerate(ROWS,1):
         spec=load(p/'edits'/fname(i)/'edit.json')

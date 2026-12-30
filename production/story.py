@@ -64,7 +64,10 @@ def story(final=True):
                 for m,ln in enumerate(simpleSplit(line,'reg',13,310)):text(ln,x,646+19*m,13)
         else:
             chosen={0,len(shots)-1}
+            for j,s in enumerate(shots):
+                if s.get('results') and any(r!='PASS' for r in s['results']) and len(chosen)<4:chosen.add(j)
             for kind in ('audio','screen'):
+                if len(chosen)>=4:break
                 action=next((j for j,s in enumerate(shots) if s['kind']==kind and (kind=='audio' or 'Ctrl+Enter' in s.get('keys',[]) or s['title']=='Check the prompt')),None)
                 if action is not None:chosen.add(action)
             while len(chosen)<min(len(shots),4):

@@ -1,5 +1,5 @@
 """Publish a progress index of completed, verified chapters."""
-import json,sys,hashlib,subprocess as sp
+import json,sys,hashlib,subprocess as sp,os
 from pathlib import Path
 from scenes import ROWS,fname
 d=Path(__file__).resolve().parents[1]/'output/phase-D'
@@ -19,6 +19,8 @@ def check(f,frames=None):
     return int(v['nb_frames'])
 def update():
     entries=[];checks=[];n=0
+    work=Path(os.getenv('ROOT',d.parents[1]))/'production'
+    notes=[]
     final=d/'T6-software.mp4'
     for i,(slug,name,desc) in enumerate(ROWS,1):
         rel='chapters/'+fname(i)+'.mp4'
@@ -27,18 +29,28 @@ def update():
         frames=check(f)
         checks.append(f'{sha(f)}  {rel}')
         link='['+name+']('+base+rel+')'
+        outcome=json.loads((d/'checks'/(fname(i)+'.json')).read_text()).get('test_result')
+        if not outcome:
+            outcome=json.loads((work/'edits'/fname(i)/'edit.json').read_text())['result']
+        if outcome not in ('pass','fixture','fixture and cleanup'):
+            notes.append(f'- **{i:02} · {name}** — {outcome[0].upper()+outcome[1:]}.')
         entries.append(f'| {i:02} | {link} | '+(f'{clock(n/30)} | ' if final.exists() else '')+f'{clock(frames/30)} | {desc} |')
         n+=frames
     lines=['# T6 · Software-only sequence','']
     if final.exists():
         assert len(entries)==22 and check(final,n)==n
-        lines+=[f'[**Full recording · {clock(n/30)}**]({base}T6-software.mp4) · [Storyboard](T6-storyboard.pdf) · [Coverage and playback checks](verified.json) · [SHA-256](SHA256SUMS)','']
-        for f in (final,d/'T6-storyboard.pdf',d/'verified.json'):checks.append(sha(f)+'  '+f.name)
+        lines+=[f'[**Full recording · {clock(n/30)}**]({base}T6-software.mp4) · [Storyboard](T6-storyboard.pdf) · [Chapter player](T6-review.html) · [Test results](test-results.json) · [Playback checks](verified.json) · [SHA-256](SHA256SUMS)','']
+        lines+=['Download the full MP4 and `T6-review.html` into the same folder to browse the chapters, shots and modem bursts offline. Open the HTML file in a recent browser. The standalone MP4 also contains chapter markers.','']
+        for f in (final,d/'T6-storyboard.pdf',d/'T6-review.html',d/'verified.json',d/'test-results.json'):checks.append(sha(f)+'  '+f.name)
     else:
         lines+=[f'**{len(entries)} of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).','']
     lines+=['The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.','',
     'The software stand uses simulated radios, local processes and test service tables. Chapters marked **Offline fixture** show results from the named automated checks. Hardware installation, physical scanner performance, RF output, antenna loads and WWV synchronization remain outside this run.','']
-    lines+=['| # | Chapter | '+('Start | ' if final.exists() else '')+'Length | What to watch for |','|---|---|'+('---|' if final.exists() else '')+'---|---|',*entries,'']
+    lines+=['[Production method and test coverage](../../production/) · [Source menu](https://github.com/Alex-Pennington/mARScom/blob/d51d166178b2969479f7b0eb7e64824db623d527/tools/harness_targets.json#L376)','']
+    if notes:lines+=['## Checks that did not pass','',*notes,'']
+    lines+=['## Recordings','','| # | Chapter | '+('Start | ' if final.exists() else '')+'Length | What to watch for |','|---|---|'+('---|' if final.exists() else '')+'---|---|',*entries,'']
+    for path in sorted((d/'checks').glob('*.json')):
+        checks.append(sha(path)+'  checks/'+path.name)
     (d/'README.md').write_text('\n'.join(lines))
     (d/'SHA256SUMS').write_text('\n'.join(checks)+'\n')
 if __name__=='__main__':update()

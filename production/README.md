@@ -33,9 +33,11 @@ bash production/build.sh
 source pilot/env.sh
 export ROOT
 python -IB production/fixtures.py
-bash production/run.sh preflight:setup roundtrip windows standing:auto emcon rlsu:robust follow
+bash production/run.sh preflight:setup roundtrip windows standing:grant emcon radio follow:traffic
 bash production/run.sh voice:speech scan payload tx:status collective:group lqa:quality
 ```
+
+The published edit used two takes of chapter 8. The B-to-A direction came from `ONE_WAY=B bash production/run.sh windows:reply`, followed by the completed A-to-B section of `windows`. A clean two-way run needs only `windows`. For chapter 11 the runner attempts both independent directions even if the first one fails. Chapter 22 uses the final station readback from an earlier LQA run named `lqa`. On a fresh run the editor uses the readback from `quality` if no earlier run is present.
 
 The argument after a colon names a new take directory. Existing takes are never overwritten. The pair lock prevents port reuse on the same lane. Controller checks are sensitive to host load. Inspect each log under `logs/` and each take's `result.json` before editing. Retake any incomplete sections and choose the appropriate names in `scenes.py`. The script exits for a failed take and the batch continues to the next independent case. A repeat may have a different outcome or different screen timing. Review the captions against the fresh evidence. The original pilot and its self-contained capture kit remain unchanged.
 
@@ -45,7 +47,9 @@ python production/story.py --proof
 bash production/render.sh {1..22}
 python production/verify.py {1..22}
 python production/story.py
+python production/evidence.py
 python production/assemble.py
+python production/player.py
 python production/review.py
 (cd output/phase-D && sha256sum -c SHA256SUMS)
 ```

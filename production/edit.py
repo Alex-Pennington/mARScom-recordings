@@ -77,7 +77,19 @@ def make(i,part=None):
     if t:
         report=get(take/'result.json')
         status=report['result']
-        if i!=22 and not part and status!='pass':
+        if i==21 and status=='fail':
+            steps=report['phases'][0]['steps']
+            failed=[s for s in steps if s['result']=='fail']
+            assert not report.get('error') and len(failed)==1 and 'nothing to end' in str(failed[0]['evidence'])
+            assert any(s['result']=='pass' and 'linked on QAF1' in str(s['evidence']) for s in steps)
+            assert any(s['result']=='pass' and 'ranks QAF1 above QAF2' in s['label'] for s in steps)
+            status='polls and channel selection passed, manual link release failed'
+        elif i==18 and status=='fail':
+            text=(take/'events').read_text()
+            assert not report.get('error') and 'FAIL group:' in text and 'no slotted response' in text
+            assert 'PASS anycall Appendix A' in text and 'PASS allcall Appendix A' in text
+            status='group call missed its response slot, AnyCall and AllCall passed'
+        elif i!=22 and not part and status!='pass':
             raise ValueError(f'{t} needs review before editing')
 
         calls={s['key'].upper():s['call'] for s in get(take/'stations.json')}
@@ -292,6 +304,18 @@ def make(i,part=None):
           ('Receipt','The return receipt reached station B and showed delivered.'),
           ('Reply timing','The controller logged unexpected data ACK timeouts in both directions.')],'agent_walk.py    /    run_arq_case    ·    B calls A    /    Timing check failed',11)
         shots[-1]['results']=['PASS','PASS','TIMEOUT']
+    if i==18 and status!='pass':
+        card('COLLECTIVE CALLS','Three calls from station B',[
+          ('Group call','The caller reported no response in the assigned time slot.'),
+          ('AnyCall','With these six-character addresses, station A correctly stayed silent.'),
+          ('AllCall','Station A received the call without keying a response.')],'ale_leg.py    /    collective_leg    ·    Appendix A',10)
+        shots[-1]['results']=['FAIL','PASS','PASS']
+    if i==21 and status!='pass':
+        card('LINK QUALITY','Station B selects QAF1',[
+          ('Two-way polls','Station B ranked QAF1 ahead of QAF2, even though it measured QAF2 more recently.'),
+          ('Channel choice','Station B started on QAF2. Its call to station A linked on QAF1.'),
+          ('Manual release','When the test tried to end the call, the station book reported no active link.')],'agent_walk.py    /    run_lqa_case    ·    Station A returned to QAF2',12)
+        shots[-1]['results']=['PASS','PASS','FAIL']
     if i!=22:cards()
     if i==22:card('STATION READBACK','End of the sequence',[
        ('ALE answers','Settings on both stations showed automatic ALE answers off.'),

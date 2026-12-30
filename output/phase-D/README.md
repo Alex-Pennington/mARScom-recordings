@@ -1,10 +1,18 @@
 # T6 · Software-only sequence
 
-**16 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
+**17 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
 
 The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.
 
 The software stand uses simulated radios, local processes and test service tables. Chapters marked **Offline fixture** show results from the named automated checks. Hardware installation, physical scanner performance, RF output, antenna loads and WWV synchronization remain outside this run.
+
+[Production method and test coverage](../../production/) · [Source menu](https://github.com/Alex-Pennington/mARScom/blob/d51d166178b2969479f7b0eb7e64824db623d527/tools/harness_targets.json#L376)
+
+## Checks that did not pass
+
+- **08 · ALE reply windows** — Delivery passed, B calls A timing failed.
+
+## Recordings
 
 | # | Chapter | Length | What to watch for |
 |---|---|---|---|
@@ -15,6 +23,7 @@ The software stand uses simulated radios, local processes and test service table
 | 05 | [Paired readiness](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/05-t2-both.mp4) | 00:14 | Read both call signs and verify that each modem is receiving packets. |
 | 06 | [Radio front end](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/06-frontend.mp4) | 00:22 | Read the simulated radio, apply a correction and check the readback. |
 | 07 | [Message and receipt](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/07-t3.mp4) | 01:59 | Send a message, return a station receipt and repeat in the opposite direction. |
+| 08 | [ALE reply windows](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/08-ale.mp4) | 09:27 | Place an automatic link call, exchange data and check the return windows in both directions. |
 | 10 | [Emission control](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/10-emcon.mp4) | 02:56 | Apply emission control and check which automatic actions the station can still take. |
 | 13 | [Digital voice](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/13-voice.mp4) | 01:16 | Send a Codec2 700C clip both ways. The audio here is the modem signal at each receiver. |
 | 14 | [Worked services](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/14-scan-services.mp4) | 01:16 | Change the services in Settings, check the new list and restore the original selection. |

@@ -1,0 +1,24 @@
+{
+  "chapter": 14,
+  "title": "Worked services",
+  "file": "14-scan-services.mp4",
+  "sha256": "7f3ad6e6961ffc2b1d2392fef620d2444a634127f1a7b2bd441e946c7e7eb7f6",
+  "frames": 2265,
+  "seconds": 75.5,
+  "shots": 27,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    0,
+    0
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": []
+}

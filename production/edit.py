@@ -24,6 +24,8 @@ def title_for(keys,scr,question):
     k=keys[-1]
     if k=='y':return 'Confirm the request','The station accepts the confirmation key. Watch the status line for its response.'
     if k=='F8' and 'F10' in keys:return 'Return to Operate','F10 brings up the start screen. F8 switches the station back to Operate.'
+    if k=='F11':return 'Toggle emission control','F11 changes emission control. The test reads the station’s grants after the change.'
+    if k=='s' and scr=='BBS-SETUP':return 'Review automatic operation','The highlighted row controls how the station handles incoming messages.'
     if k=='K':return 'Request a receipt','The station asks for confirmation before returning a receipt to the sender.'
     if k=='Ctrl+Enter':return 'Review the prompt','Read the confirmation panel before the next key. The station waits for approval.'
     if question:return 'Check the prompt','The confirmation panel stays on screen so you can read the request before the next key.'
@@ -145,8 +147,12 @@ def make(i,part=None):
         if i!=22:
             intro()
             if part:shots[0]['desc']='Station '+('B calls station A.' if part=='reply' else 'A calls station B.')+' The test checks a lost link, a local transmission and recovery from a dropped data frame.'
+        if i==22:
+            cards()
+            assert all(p['result']=='pass' for p in report['phases'] if p['name'].startswith(('ALE answers off','Settings show ALE','EMCON released')))
+            status='fixture and cleanup'
         if i==17:
-            view('A',title,desc,'CONTROLLER READ')
+            view('A',title,'The controller reported F7 at 80 and BD at FF. The simulated radio supplies the recorded BD receive byte.','CONTROLLER READ')
         if i not in (17,22):
             for k in 'AB':
                 sounds[k],meta[k]=data(take/(k+'.rtp'))
@@ -173,10 +179,14 @@ def make(i,part=None):
                 last=grouped[-1][-1];seq=[x['key']for x in grouped[-1]]
                 prev=last['key']
                 gap=e['ms']-last['ms']
-                typing=len(key)==1 and gap<175 and len(prev)==1 and e['source']=='pw' and key not in ('K','y')
+                typing=len(key)==1 and gap<360 and len(prev)==1 and e['source']=='pw' and key not in ('K','y') and e.get('screen')=='MSG-COMPOSE'
                 arrow=key.startswith('Arrow') or key=='Home'
                 stack=(key==prev and arrow) or (key in ('F10','F8') and prev in ('F8','F10')) or (key in ('x','b','p','s') and prev in ('F10','x')) or (key in ('l','ArrowDown','ArrowUp') and prev=='Home') or (prev=='F3' and key=='Home') or (key=='Enter' and prev.startswith('text:'))
                 if key==prev and key=='F8':stack=False
+                if key=='Enter' and prev in ('Home','ArrowDown','ArrowUp') and e['source']=='cdp':stack=True
+                if key=='b' and prev=='F10' and e['source']=='cdp':stack=True
+                if key in ('p','s','b') and len(seq)>=4:stack=False
+                if key=='F10' and prev=='F8' and len(seq)>1:stack=False
                 if e['id']==last['id'] and gap<3200 and (typing or (stack and len(seq)<6)):
                     grouped[-1].append(e);continue
             grouped.append([e])
@@ -208,6 +218,11 @@ def make(i,part=None):
             if seq[-1].startswith('Click'):
                 klist=['Click'];heading='Open the receive log' if i==16 else 'Select the control'
                 note='The test opens the receiver log to check the decoded transmission.' if i==16 else 'The test selects this control with the pointer.'
+            if i==13 and 'view-voice-play' in seq[-1]:
+                heading='Check voice playback';note='The receiver opens the decoded clip for playback. The soundtrack carries only the software link.'
+            if i==22:
+                heading='Read back ALE answers' if scr=='SETTINGS' else 'Restore the kiosk'
+                note='Settings shows that the station’s ALE answers are off.' if scr=='SETTINGS' else 'The kiosk returns to the start screen after the readback.'
             if seq[-1]=='y' and i==7:
                 heading='Confirm the send';note='The sender confirms the queued transmission. F5 opens the outgoing queue next.'
             if i==7 and seq==['Enter'] and last.get('screen')=='MSG-OUTBOX':
@@ -230,7 +245,11 @@ def make(i,part=None):
         if i in (7,8,9,10,11,12,13,14,16,18,21) and frames:
             fs=files(boundary-1)
             add('intro',4,title=title,desc=ENDING[i],files=fs,closing=True)
-    cards()
+    if i!=22:cards()
+    if i==22:card('STATION READBACK','End of the sequence',[
+       ('ALE answers','Settings on both stations showed automatic ALE answers off.'),
+       ('Emission control','The two cores reported emission control released.'),
+       ('Teardown','The software stand closed both local stations and stopped their processes.')],'mARScom     /     End of the software sequence')
     pos=0
     for n,s in enumerate(shots):
         s.update(num=n+1,first=pos)

@@ -100,10 +100,14 @@ class Live(rt.Stand):
         self.taps=[]
         say('Bringing up',label,self.root)
         super().up()
+        # A loaded desktop can stall the tap briefly. Only change the kernel queue size,
+        # retaining the original receive clock and packet format in the project recorder.
+        tap=O/'rtp_tap.py'
+        tap.write_text((S/'tools/rtp_tap.py').read_text().replace("    s.bind(('', port))","    s.setsockopt(socket.SOL_SOCKET,socket.SO_RCVBUF,2*1024*1024)\n    s.bind(('', port))"))
         for x in self.st:
             k=x.k.upper()
             with (O/(k+'.rtp')).open('wb') as audio,(O/(k+'.err')).open('w') as err:
-                self.taps.append(sp.Popen([sys.executable,'-IB',S/'tools/rtp_tap.py',x.s['group'],str(x.s['rtp']),network()],stdout=audio,stderr=err))
+                self.taps.append(sp.Popen([sys.executable,'-IB',tap,x.s['group'],str(x.s['rtp']),network()],stdout=audio,stderr=err))
         (O/'stations.json').write_text(json.dumps(self.specs,indent=2))
         deadline=time.monotonic()+12
         while time.monotonic()<deadline and not all((O/(k+'.rtp')).stat().st_size>9800 for k in 'AB'):

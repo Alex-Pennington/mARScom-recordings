@@ -8,7 +8,7 @@ ROWS=[
  ('frontend','Radio front end','Read the simulated radio, apply a correction and check the readback.'),
  ('t3','Message and receipt','Send a message, return a station receipt and repeat in the opposite direction.'),
  ('ale','ALE reply windows','Place an automatic link call, exchange data and check the return windows in both directions.'),
- ('standing','Automatic receipt','Authorize automatic receipts on station A, then send a message from station B.'),
+ ('standing','Automatic receipt','Grant automatic receipts on the receiving station and exchange messages in both directions.'),
  ('emcon','Emission control','Apply emission control and check which automatic actions the station can still take.'),
  ('rlsu','Robust link setup','Use the 3G modem to establish the link and test delivery in both directions.'),
  ('follow-on','Follow-on channels','Set up the link on the calling channel and move traffic to the assigned channel.'),

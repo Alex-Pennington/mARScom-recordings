@@ -1,5 +1,5 @@
 """Generate an edit and a stereo PCM master for each part, retaining sample-clock time in every burst."""
-import sys,os,math,json,re,itertools,collections
+import sys,os,math,json,re,itertools,collections,wave
 from pathlib import Path
 import numpy as np
 from scenes import ROWS,CARDS,TAKES,fname
@@ -51,10 +51,12 @@ def title_for(keys,scr,question):
     'MSG-INBOX':('Read the inbox','The inbox lists incoming messages and receipts.'),
     'BBS-SETUP':('Automatic operation','Review the settings for the station’s automatic responses.')}.get(scr,('Station controls','Follow the key sequence in the active panel and check the resulting station state.'))
 
-def make(i):
+def make(i,part=None):
+    if i==8 and not part:
+        return combine_windows()
     slug,title,desc=ROWS[i-1]
-    target=P/'edits'/fname(i);target.mkdir(parents=True,exist_ok=True)
-    t=TAKES.get(i)
+    target=P/'edits'/(fname(i) if not part else 'direction-'+part);target.mkdir(parents=True,exist_ok=True)
+    t=part or TAKES.get(i)
     take=P/'takes'/t if t else None
     shots=[];sounds={};meta={};calls={}
     def add(kind,duration,**kw):
@@ -73,6 +75,16 @@ def make(i):
         status=report['result']
         calls={s['key'].upper():s['call'] for s in get(take/'stations.json')}
         events=sorted(map(json.loads,(take/'events').read_text().splitlines()),key=lambda e:e['ms'])
+        since=0
+        if part=='windows':
+            # The reverse run was filmed after the first direction timed out.
+            # Use only the subsequent independently graded, complete A-calls-B case.
+            since=next(e['ms'] for e in events if 'controller stand ARQ case: FAIL' in e.get('note',''))
+            phases=report['phases']
+            index=next(j for j,x in enumerate(phases) if 'A calls B' in x['name'])
+            assert all(x['result']=='pass' for x in phases[index:])
+            status='pass'
+            events=[e for e in events if e['ms']>since]
         frames=[e for e in events if 'f'in e]
         # Ignore Chrome's first navigation paint. StandIO only records after the kiosk is ready.
         usable=[e for e in frames if e['source']=='cdp' or int(e['f'].split('-')[-1].split('.')[0])>=3]
@@ -130,13 +142,15 @@ def make(i):
          ('Read refused','The read timed out. The check returned exit code 2 and wrote nothing.'),
          ('Recovery','Each time the radio responded again, the controller restored the setting.')],'agent_walk.py    /    run_frontend_case    ·    Checks 5–8')
     elif t:
-        if i!=22:intro()
+        if i!=22:
+            intro()
+            if part:shots[0]['desc']='Station '+('B calls station A.' if part=='reply' else 'A calls station B.')+' The test checks a lost link, a local transmission and recovery from a dropped data frame.'
         if i==17:
             view('A',title,desc,'CONTROLLER READ')
         if i not in (17,22):
             for k in 'AB':
                 sounds[k],meta[k]=data(take/(k+'.rtp'))
-            audio=sorted((a,b,k) for k in 'AB' for a,b in meta[k]['bursts'])
+            audio=sorted((a,b,k) for k in 'AB' for a,b in meta[k]['bursts'] if a*1000>since)
         else:audio=[]
         windows=[]
         for a,b,k in audio:
@@ -213,11 +227,10 @@ def make(i):
                 pair=files(start+tick*1000/6)
                 if not nextfiles or nextfiles[-1][1]!=pair:nextfiles.append((tick,pair))
             add('audio',sec,title='Local receive loop' if i==16 else title,files=nextfiles[len(nextfiles)//2][1],film=nextfiles,**opts)
-        if i==22:cards()
         if i in (7,8,9,10,11,12,13,14,16,18,21) and frames:
             fs=files(boundary-1)
             add('intro',4,title=title,desc=ENDING[i],files=fs,closing=True)
-    if i!=22:cards()
+    cards()
     pos=0
     for n,s in enumerate(shots):
         s.update(num=n+1,first=pos)
@@ -232,6 +245,11 @@ def make(i):
             audio=sounds[k]
             start=max(0,-offset);stop=min(b-a,len(audio)-offset)
             if stop>start:mixed[a+start:a+stop,ch]=audio[offset+start:offset+stop]
+    if i==16:
+        received=[json.loads(line)['mode'] for line in (take/'a-events.jsonl').read_text().splitlines() if json.loads(line).get('event')=='burst']
+        intervals=[s for s in shots if s['kind']=='audio']
+        assert len(received)==len(intervals)
+        for s,mode in zip(intervals,received):s['title']=mode+'  /  Local receive loop'
     writewav(target/'link.wav',mixed)
     payload=dict(index=i,slug=slug,title=title,desc=desc,take=t,calls=calls,frames=pos,fps=30,shots=shots,channels=meta,result=status)
     (target/'edit.json').write_text(json.dumps(payload,indent=2))
@@ -247,5 +265,30 @@ ENDING={7:'The original senders can now match both messages to their returned st
 16:'The receiver log records the result for each numeric payload mode in the test table.',
 18:'The controller records the responses to the group call, AnyCall and AllCall.',
 21:'The test compares channel rankings with the channel selected for the next call.'}
+def combine_windows():
+    target=P/'edits'/fname(8)
+    target.mkdir(exist_ok=True,parents=True)
+    combined=None
+    with wave.open(str(target/'link.wav'),'wb') as out:
+        out.setparams((2,2,HZ,0,'NONE',''))
+        for part in ('reply','windows'):
+            make(8,part)
+            source=P/'edits'/('direction-'+part)
+            info=get(source/'edit.json')
+            assert info['result']=='pass'
+            if combined is None:combined=dict(info,take=None,frames=0,shots=[],channels={k:{'bursts':[]} for k in 'AB'})
+            for k in 'AB':combined['channels'][k]['bursts'].extend(info['channels'][k]['bursts'])
+            for shot in info['shots']:
+                shot['num']=len(combined['shots'])+1
+                shot['first']+=combined['frames']
+                def paths(fs):return {k:part+'/'+v for k,v in fs.items()}
+                if 'files' in shot:shot['files']=paths(shot['files'])
+                if 'film' in shot:shot['film']=[[tick,paths(fs)] for tick,fs in shot['film']]
+                combined['shots'].append(shot)
+            combined['frames']+=info['frames']
+            with wave.open(str(source/'link.wav')) as w:out.writeframes(w.readframes(w.getnframes()))
+    (target/'edit.json').write_text(json.dumps(combined,indent=2))
+    print('Both directions',combined['frames']/30,'s')
+
 if __name__=='__main__':
     for ix in sys.argv[1:]:make(int(ix))

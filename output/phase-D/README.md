@@ -1,6 +1,6 @@
 # T6 · Software-only sequence
 
-**6 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
+**7 of 22 chapters available** · Production in progress. The numbered files follow the [choice 6 sequence](https://github.com/Alex-Pennington/mARScom/tree/d51d166178b2969479f7b0eb7e64824db623d527).
 
 The two stations use synthetic call signs. The left channel carries station A’s receive audio, and the right carries station B’s. Modem signals play at their original speed. Steps without a transmission are quiet. Short screens and prompts stay up longer for reading.
 
@@ -14,3 +14,4 @@ The software stand uses simulated radios, local processes and test service table
 | 04 | [Prepare station B](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/04-fresh-har.mp4) | 00:06 | Start the second station with the simulated radio head and check its service address. |
 | 05 | [Paired readiness](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/05-t2-both.mp4) | 00:14 | Read both call signs and verify that each modem is receiving packets. |
 | 06 | [Radio front end](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/06-frontend.mp4) | 00:22 | Read the simulated radio, apply a correction and check the readback. |
+| 07 | [Message and receipt](https://github.com/Alex-Pennington/mARScom-recordings/raw/refs/heads/main/output/phase-D/chapters/07-t3.mp4) | 01:59 | Send a message, return a station receipt and repeat in the opposite direction. |

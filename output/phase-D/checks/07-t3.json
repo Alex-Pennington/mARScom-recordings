@@ -1,0 +1,49 @@
+{
+  "chapter": 7,
+  "title": "Message and receipt",
+  "file": "07-t3.mp4",
+  "sha256": "d4e11cb336fa85cb2537a10f5ab934d44c702abcba8378da318c55b4a9cc0f34",
+  "frames": 3555,
+  "seconds": 118.5,
+  "shots": 40,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "audio_hz": 48000,
+  "decoded_peak": [
+    6147,
+    6016
+  ],
+  "channels": [
+    "A receive",
+    "B receive"
+  ],
+  "link_audio": [
+    {
+      "start_frame": 870,
+      "frames": 245,
+      "receiver": "B",
+      "source_correlation": 0.99917
+    },
+    {
+      "start_frame": 1505,
+      "frames": 120,
+      "receiver": "A",
+      "source_correlation": 0.99457
+    },
+    {
+      "start_frame": 2515,
+      "frames": 245,
+      "receiver": "A",
+      "source_correlation": 0.99602
+    },
+    {
+      "start_frame": 3150,
+      "frames": 120,
+      "receiver": "B",
+      "source_correlation": 0.99917
+    }
+  ]
+}
